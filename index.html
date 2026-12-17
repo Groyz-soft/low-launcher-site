@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>LOW Launcher — лаунчер Minecraft с входом через Microsoft и Ely.by, менеджером модов и темами</title>
-<meta name="description" content="LOW Launcher — сторонний лаунчер Minecraft: вход через Microsoft и Ely.by, изолированные сборки, менеджер модов Modrinth, автообновление, Discord Rich Presence." />
+<title>LOW Launcher 2 — лаунчер Minecraft с модами, сборками и входом через Ely.by</title>
+<meta name="description" content="LOW Launcher 2 для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров." />
 <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LOW Launcher">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="LOW Launcher — лаунчер Minecraft с входом через Microsoft и Ely.by, менеджером модов и темами">
-<meta property="og:description" content="LOW Launcher — сторонний лаунчер Minecraft: вход через Microsoft и Ely.by, изолированные сборки, менеджер модов Modrinth, автообновление, Discord Rich Presence.">
+<meta property="og:title" content="LOW Launcher 2 — лаунчер Minecraft с модами, сборками и входом через Ely.by">
+<meta property="og:description" content="LOW Launcher 2 для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров.">
 <meta property="og:url" content="https://www.lowlauncher.ru/">
 <meta property="og:image" content="https://www.lowlauncher.ru/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -391,17 +391,16 @@
 
   <header class="hero">
     <div>
-      <div class="eyebrow">СТОРОННИЙ ЛАУНЧЕР MINECRAFT</div>
-      <h1>Заходишь через <span>Microsoft или Ely.by</span> — играешь и не паришься</h1>
+      <div class="eyebrow">LOW LAUNCHER 2.0 · MINECRAFT JAVA EDITION</div>
+      <h1>Твои сборки <span>Minecraft</span> в одном окне</h1>
       <p class="lead">
-        Вход через браузер без пароля в лаунчере, отдельные сборки под каждую версию с изолированными модами,
-        встроенный поиск модов и модпаков — и ничего лишнего сверху.
+        Выбирай версию, ставь моды с Modrinth и играй по нику или через Ely.by. У каждой сборки свои миры, настройки и моды.
       </p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#download">Скачать для Windows</a>
         <a class="btn btn-ghost" href="https://github.com/Groyz-soft/low-launcher" target="_blank" rel="noopener">Смотреть на GitHub</a>
       </div>
-      <div class="hero-note">Windows 10/11 · бесплатно · автообновление без напоминаний</div>
+      <div class="hero-note">Windows 10/11 x64 · бесплатно · автообновление без напоминаний</div>
       <div class="soon-note">Вход через Microsoft появится после одобрения заявки в Mojang — пока доступны оффлайн-режим и Ely.by.</div>
     </div>
 
@@ -488,11 +487,11 @@
         </div>
         <div class="feat-item">
           <h3>Вход через Ely.by</h3>
-          <p>Авторизация открывается в системном браузере — пароль остаётся на сайте Ely.by, лаунчер его не видит.</p>
+          <p>Вход прямо в лаунчере с поддержкой 2FA. Пароль отправляется напрямую в Ely.by и не сохраняется. Сессию защищает Windows.</p>
         </div>
         <div class="feat-item">
           <h3>Скины в мультиплеере</h3>
-          <p>Отдельный переключатель чинит показ скина другим игрокам на сервере, даже если сервер сам для этого не настроен.</p>
+          <p>Включите скины Ely.by для нужной сборки. Как их видят другие игроки, зависит от сервера и установленных у них модов.</p>
         </div>
       </div>
     </div>
@@ -549,8 +548,8 @@
           <p>Пиксельный мир на фоне: ночное небо, блочные холмы, факелы. Несколько готовых тем или свои цвета — на выбор.</p>
         </div>
         <div class="feat-item">
-          <h3>Анимированный запуск</h3>
-          <p>Лаунчер стартует с эффектной заставкой, а основное окно открывается, когда всё уже загружено. Заставку можно отключить.</p>
+          <h3>Автоматический подбор Java</h3>
+          <p>Лаунчер проверяет, какая Java нужна сборке, и скачивает её, если подходящей версии нет на компьютере.</p>
         </div>
         <div class="feat-item">
           <h3>Discord Rich Presence</h3>
@@ -558,7 +557,7 @@
         </div>
         <div class="feat-item">
           <h3>Автообновление</h3>
-          <p>Лаунчер сам проверяет и ставит новые версии — без напоминаний зайти на сайт.</p>
+          <p>Лаунчер загружает обновления с GitHub в фоне, проверяет подпись и ставит их при закрытии. Можно перезапустить сразу.</p>
         </div>
         <div class="feat-item">
           <h3>Разбор вылетов</h3>
@@ -579,13 +578,13 @@
   <section class="section" id="download">
     <div class="dl reveal">
       <div>
-        <h2>Скачать LOW Launcher</h2>
-        <p>Установщик для Windows. Обновления приходят сами — скачивать заново не придётся.</p>
-        <span class="dl-note">Приложение пока без цифровой подписи, поэтому при первом запуске Windows может показать предупреждение SmartScreen: нажмите «Подробнее» → «Выполнить в любом случае».</span>
-        <span class="dl-version" id="dlVersion">Актуальная версия — в разделе Releases на GitHub</span>
+        <h2>Скачать LOW Launcher 2</h2>
+        <p>Windows 10 и 11 x64. Переходите с 1.x? Закройте старый лаунчер, установите 2.0 вручную и войдите заново. Следующие обновления придут автоматически.</p>
+        <span class="dl-note">Windows может показать предупреждение SmartScreen. У установщика пока нет подписи издателя Windows. Скачивайте его только из официального релиза на GitHub.</span>
+        <span class="dl-version" id="dlVersion">v2.0.0 · Windows x64</span>
       </div>
       <div class="dl-actions">
-        <a class="btn btn-primary" id="dlBtn" href="https://github.com/Groyz-soft/low-launcher/releases/latest" target="_blank" rel="noopener">Перейти к Releases →</a>
+        <a class="btn btn-primary" id="dlBtn" href="https://raw.githubusercontent.com/Groyz-soft/low-launcher/updates/v2.0.0/LOW-Launcher-2.0.0-x64-setup.exe">Скачать для Windows ↓</a>
         <a class="dl-all" href="https://github.com/Groyz-soft/low-launcher/releases" target="_blank" rel="noopener">Все релизы</a>
       </div>
     </div>
@@ -617,7 +616,7 @@
     <p class="disclaimer">
       LOW Launcher не связан с Mojang AB, Microsoft или Minecraft и не одобрен ими. «Minecraft» — товарный знак Mojang Synergies AB / Microsoft.
       LOW Launcher — независимый инструмент для запуска игры, использующий официальные ресурсы Mojang для загрузки версий Minecraft; сами файлы игры не изменяются и не распространяются в составе лаунчера.
-      Вход через Microsoft выполняется на официальной странице Microsoft; пароль в лаунчер не передаётся. Для игры на лицензии требуется купленная Minecraft: Java Edition.
+      Вход через Microsoft ожидает одобрения Mojang. Для игры на лицензии требуется купленная Minecraft: Java Edition.
       Поддержка стороннего входа реализована через открытый протокол Ely.by — независимый сервис учётных записей.
     </p>
     <div class="footer-row" style="margin-top:26px">
@@ -653,12 +652,18 @@
   (function(){
     var REPO='Groyz-soft/low-launcher';
     var btn=document.getElementById('dlBtn'), ver=document.getElementById('dlVersion');
-    var KEY='low_latest_release', TTL=10*60*1000;
+    var KEY='low_latest_v2', TTL=10*60*1000;
 
     function apply(rel){
-      var assets=(rel.assets||[]).filter(function(a){return /\.exe$/i.test(a.name);});
-      if(!assets.length) return;
-      var pick=assets.filter(function(a){return /setup|install/i.test(a.name);})[0]||assets[0];
+      if(!/^v2\.\d+\.\d+$/.test(rel.tag_name)) return;
+      var name='LOW-Launcher-'+rel.tag_name.slice(1)+'-x64-setup.exe';
+      var url='https://github.com/'+REPO+'/releases/download/'+rel.tag_name+'/'+name;
+      var assets=(rel.assets||[]).filter(function(a){return a.name===name && a.browser_download_url===url;});
+      var pick=assets[0];
+      if(!pick && rel.tag_name==='v2.0.0'){
+        pick={browser_download_url:'https://raw.githubusercontent.com/Groyz-soft/low-launcher/updates/v2.0.0/LOW-Launcher-2.0.0-x64-setup.exe',size:27837127};
+      }
+      if(!pick) return;
       btn.href=pick.browser_download_url;
       btn.removeAttribute('target'); btn.removeAttribute('rel');
       btn.textContent='Скачать для Windows ↓';
@@ -680,7 +685,7 @@
         var l=lines[i].trim(), m;
         if(!l||/^#\s/.test(l)) continue;
         if((m=/^#{2,3}\s+(.*)$/.exec(l))){
-          if(/установк|install/i.test(m[1])) break;
+          if(/установк|загрузк|install/i.test(m[1])) break;
           var h=document.createElement('div'); h.className='wn-sec'; h.textContent=clean(m[1]).toUpperCase(); body.appendChild(h); ul=null; continue;
         }
         if((m=/^[-*]\s+(.*)$/.exec(l))){
