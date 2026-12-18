@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>LOW Launcher 2 — лаунчер Minecraft с модами, сборками и входом через Ely.by</title>
-<meta name="description" content="LOW Launcher 2 для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров." />
+<title>LOW Launcher — лаунчер Minecraft с модами, сборками и входом через Ely.by</title>
+<meta name="description" content="LOW Launcher для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров." />
 <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LOW Launcher">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="LOW Launcher 2 — лаунчер Minecraft с модами, сборками и входом через Ely.by">
-<meta property="og:description" content="LOW Launcher 2 для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров.">
+<meta property="og:title" content="LOW Launcher — лаунчер Minecraft с модами, сборками и входом через Ely.by">
+<meta property="og:description" content="LOW Launcher для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров.">
 <meta property="og:url" content="https://www.lowlauncher.ru/">
 <meta property="og:image" content="https://www.lowlauncher.ru/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -391,7 +391,7 @@
 
   <header class="hero">
     <div>
-      <div class="eyebrow">LOW LAUNCHER 2.0 · MINECRAFT JAVA EDITION</div>
+      <div class="eyebrow">LOW LAUNCHER · MINECRAFT JAVA EDITION</div>
       <h1>Твои сборки <span>Minecraft</span> в одном окне</h1>
       <p class="lead">
         Выбирай версию, ставь моды с Modrinth и играй по нику или через Ely.by. У каждой сборки свои миры, настройки и моды.
@@ -557,7 +557,7 @@
         </div>
         <div class="feat-item">
           <h3>Автообновление</h3>
-          <p>Лаунчер загружает обновления с GitHub в фоне, проверяет подпись и ставит их при закрытии. Можно перезапустить сразу.</p>
+          <p>Лаунчер загружает обновления с GitHub в фоне. После проверки подписи предложит обновиться и продолжить работу или обновиться и выйти. Можно перезапустить сразу.</p>
         </div>
         <div class="feat-item">
           <h3>Разбор вылетов</h3>
@@ -578,13 +578,13 @@
   <section class="section" id="download">
     <div class="dl reveal">
       <div>
-        <h2>Скачать LOW Launcher 2</h2>
-        <p>Windows 10 и 11 x64. Переходите с 1.x? Закройте старый лаунчер, установите 2.0 вручную и войдите заново. Следующие обновления придут автоматически.</p>
+        <h2>Скачать LOW Launcher</h2>
+        <p>Windows 10 и 11 x64. Если у вас 1.8.1, дождитесь загрузки обновления и закройте лаунчер. Затем откройте LOW Launcher через ярлык и войдите заново. Если обновление не пришло, скачайте установщик здесь.</p>
         <span class="dl-note">Windows может показать предупреждение SmartScreen. У установщика пока нет подписи издателя Windows. Скачивайте его только из официального релиза на GitHub.</span>
-        <span class="dl-version" id="dlVersion">v2.0.0 · Windows x64</span>
+        <span class="dl-version" id="dlVersion">v2.0.1 · Windows x64</span>
       </div>
       <div class="dl-actions">
-        <a class="btn btn-primary" id="dlBtn" href="https://raw.githubusercontent.com/Groyz-soft/low-launcher/updates/v2.0.0/LOW-Launcher-2.0.0-x64-setup.exe">Скачать для Windows ↓</a>
+        <a class="btn btn-primary" id="dlBtn" href="https://github.com/Groyz-soft/low-launcher/releases/download/v2.0.1/LOW-Launcher-2.0.1-x64-setup.exe">Скачать для Windows ↓</a>
         <a class="dl-all" href="https://github.com/Groyz-soft/low-launcher/releases" target="_blank" rel="noopener">Все релизы</a>
       </div>
     </div>
@@ -652,7 +652,7 @@
   (function(){
     var REPO='Groyz-soft/low-launcher';
     var btn=document.getElementById('dlBtn'), ver=document.getElementById('dlVersion');
-    var KEY='low_latest_v2', TTL=10*60*1000;
+    var KEY='low_latest_201', TTL=10*60*1000;
 
     function apply(rel){
       if(!/^v2\.\d+\.\d+$/.test(rel.tag_name)) return;
@@ -660,9 +660,7 @@
       var url='https://github.com/'+REPO+'/releases/download/'+rel.tag_name+'/'+name;
       var assets=(rel.assets||[]).filter(function(a){return a.name===name && a.browser_download_url===url;});
       var pick=assets[0];
-      if(!pick && rel.tag_name==='v2.0.0'){
-        pick={browser_download_url:'https://raw.githubusercontent.com/Groyz-soft/low-launcher/updates/v2.0.0/LOW-Launcher-2.0.0-x64-setup.exe',size:27837127};
-      }
+
       if(!pick) return;
       btn.href=pick.browser_download_url;
       btn.removeAttribute('target'); btn.removeAttribute('rel');
