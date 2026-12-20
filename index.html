@@ -8,8 +8,8 @@
 <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-<link rel="manifest" href="site.webmanifest?v=1">
-<meta name="theme-color" content="#0b0e17">
+<link rel="manifest" href="site.webmanifest?v=2">
+<meta name="theme-color" content="#080d1e">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
@@ -18,758 +18,131 @@
 <meta property="og:title" content="LOW Launcher — лаунчер Minecraft с модами, сборками и входом через Ely.by">
 <meta property="og:description" content="LOW Launcher для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров.">
 <meta property="og:url" content="https://www.lowlauncher.ru/">
-<meta property="og:image" content="https://www.lowlauncher.ru/og-image.png">
+<meta property="og:image" content="https://www.lowlauncher.ru/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LOW Launcher — кристалл-логотип на тёмном фоне">
+<meta property="og:image:alt" content="LOW Launcher — кристалл над горным озером">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.lowlauncher.ru/og-image.png">
+<meta name="twitter:image" content="https://www.lowlauncher.ru/og-image.png?v=2">
 <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>document.documentElement.classList.add('js')</script>
-<style>
-  :root{
-    --bg:#0b0e17; --bg-2:#0e1220;
-    --panel:rgba(255,255,255,0.03); --panel-border:rgba(255,255,255,0.08);
-    --text:#eef1fb; --dim:#96a0b7; --dim-2:#8190ad;
-    --a1:#6c8cff; --a2:#a06cff; --a3:#3fd0ff;
-    --mono:'JetBrains Mono', monospace;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:'Manrope', system-ui, sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--a3); outline-offset:3px; border-radius:6px;}
-  img{max-width:100%;}
-
-  .bg-orb{position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; opacity:.35;}
-  .orb-1{animation:drift 20s ease-in-out infinite alternate; width:520px; height:520px; top:-180px; left:-160px; background:radial-gradient(circle, var(--a1), transparent 70%);}
-  .orb-2{animation:drift-rev 24s ease-in-out infinite alternate; width:460px; height:460px; bottom:-160px; right:-140px; background:radial-gradient(circle, var(--a2), transparent 70%);}
-
-  .wrap{max-width:1120px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
-
-  /* ---- Nav ---- */
-  nav{display:flex; align-items:center; justify-content:space-between; padding:26px 0;}
-  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:16px; letter-spacing:.2px;}
-  .brand-logo{width:30px; height:30px; border-radius:9px; flex-shrink:0; box-shadow:0 6px 18px rgba(108,140,255,.35);}
-  nav .links{display:flex; gap:28px; font-size:14px; color:var(--dim);}
-  nav .links a{position:relative; text-decoration:none; transition:color .2s;}
-  nav .links a::after{content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--a1); transform:scaleX(0); transform-origin:left; transition:transform .25s ease;}
-  nav .links a:hover{color:var(--text);}
-  nav .links a:hover::after{transform:scaleX(1);}
-  .btn{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:11px 20px; border-radius:11px; font-size:14px; font-weight:700;
-    border:1px solid var(--panel-border); cursor:pointer; text-decoration:none;
-    transition:translate .2s ease, filter .2s ease, border-color .2s ease, box-shadow .2s ease;
-  }
-  .btn:hover{translate:0 -2px;}
-  .btn:active{translate:0 0;}
-  .btn-primary{background:linear-gradient(135deg, var(--a1), var(--a2)); color:#fff; border:none;}
-  .btn-primary:hover{filter:brightness(1.08); box-shadow:0 10px 26px rgba(108,140,255,.35);}
-  .btn-ghost{background:var(--panel); color:var(--text);}
-  .btn-ghost:hover{border-color:rgba(255,255,255,0.22);}
-
-  /* ---- Hero ---- */
-  header.hero{padding:64px 0 40px; display:grid; grid-template-columns:1fr 460px; gap:56px; align-items:center;}
-  header.hero > div:first-child > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;}
-  header.hero > div:first-child > :nth-child(2){animation-delay:.08s;}
-  header.hero > div:first-child > :nth-child(3){animation-delay:.18s;}
-  header.hero > div:first-child > :nth-child(4){animation-delay:.28s;}
-  header.hero > div:first-child > :nth-child(5){animation-delay:.36s;}
-  .eyebrow{font-family:var(--mono); font-size:12px; color:var(--a3); letter-spacing:.4px;}
-  h1{font-size:44px; font-weight:800; line-height:1.12; margin:16px 0 18px; letter-spacing:-.5px;}
-  h1 span{background:linear-gradient(90deg, var(--a1), var(--a2), var(--a1)); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmer 9s linear infinite;}
-  .hero p.lead{font-size:16.5px; color:var(--dim); max-width:480px; margin-bottom:30px;}
-  .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px;}
-  .hero-note{font-size:12.5px; color:var(--dim-2);}
-
-  /* ---- Mockup of the actual app UI (Pixel World, как в самом лаунчере) ---- */
-  .mock{
-    --corner:rgba(120,150,255,.78); --frame:#b4c3ff;
-    --pix:'Monocraft','Manrope',sans-serif;
-    position:relative; background:#05070d;
-    border:1px solid rgba(255,255,255,.1); border-radius:10px;
-    box-shadow:0 30px 80px rgba(0,0,0,.55), inset 1px 1px 0 rgba(255,255,255,.06), inset -1px -1px 0 rgba(0,0,0,.45);
-    overflow:hidden; transform:rotate(1.2deg);
-    animation:mock-in 1s cubic-bezier(.2,.7,.2,1) .25s both, float 7s ease-in-out 1.3s infinite;
-  }
-  .mock-scene{position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges; background:linear-gradient(180deg,#04060c,#0b1124 60%,#141c38);}
-  .mock-vig{position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 42%, transparent 38%, rgba(2,4,9,.6) 100%);}
-  .mock-stars,.mock-embers{position:absolute; inset:0; pointer-events:none; overflow:hidden;}
-  .mock-stars i{position:absolute; width:3px; height:3px; background:#dfe8ff; opacity:0; animation:twinkle var(--dur,5s) ease-in-out var(--delay,0s) infinite;}
-  .mock-embers i{position:absolute; bottom:-8px; width:3px; height:3px; background:var(--c,#6c8cff); opacity:0; box-shadow:0 0 6px var(--c,#6c8cff); animation:ember var(--dur,18s) linear var(--delay,0s) infinite;}
-
-  .mock-bar{position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:8px 12px;
-    background:linear-gradient(180deg, rgba(7,10,18,.92), rgba(7,10,18,.66)); box-shadow:0 1px 0 rgba(0,0,0,.55);}
-  .mock-bar::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:linear-gradient(90deg, transparent, #6c8cff 30%, #a06cff 70%, transparent); opacity:.55;}
-  .mock-wtitle{display:flex; align-items:center; gap:8px; font-family:var(--pix); font-weight:700; font-size:12px; letter-spacing:.1em;
-    background:linear-gradient(90deg,#fff,#bccaff,#d6c1ff); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .mock-wtitle img{width:14px; height:14px; filter:drop-shadow(0 0 5px rgba(108,140,255,.7));}
-  .mock-wctl{display:flex; gap:5px;}
-  .mock-dot{width:9px; height:9px; border-radius:2px; background:rgba(255,255,255,.14); box-shadow:inset 1px 1px 0 rgba(255,255,255,.12), inset -1px -1px 0 rgba(0,0,0,.4);}
-
-  .mock-body{position:relative; z-index:1; display:flex; height:332px;}
-  .mock-side{width:66px; background:linear-gradient(180deg, rgba(10,13,23,.82), rgba(7,9,17,.8)); border-right:1px solid rgba(255,255,255,.055);
-    box-shadow:inset -1px 0 0 rgba(0,0,0,.45), 6px 0 24px rgba(0,0,0,.3);
-    display:flex; flex-direction:column; align-items:center; padding:14px 0; gap:13px;}
-  .mock-logo{width:30px; height:30px; border-radius:8px; margin-bottom:4px; box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 6px 18px rgba(108,140,255,.5);}
-  /* hotbar slots */
-  .mock-nav{position:relative; width:40px; height:36px; border-radius:5px; background:rgba(255,255,255,.035);
-    box-shadow:inset 1px 1px 0 rgba(255,255,255,.075), inset -1px -1px 0 rgba(0,0,0,.5);
-    display:flex; align-items:center; justify-content:center; color:#8592ad; animation:icon-cycle 8s ease-in-out infinite;}
-  .mock-nav svg{position:relative; z-index:1; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
-  .mock-nav:nth-child(2){animation-delay:0s;} .mock-nav:nth-child(3){animation-delay:2s;}
-  .mock-nav:nth-child(4){animation-delay:4s;} .mock-nav:nth-child(5){animation-delay:6s;}
-  .mock-nav::after{content:""; position:absolute; inset:0; border-radius:5px; opacity:0;
-    background:linear-gradient(165deg, rgba(108,140,255,.38), rgba(160,108,255,.24));
-    box-shadow:inset 1px 1px 0 rgba(255,255,255,.2), inset -1px -1px 0 rgba(0,0,0,.35), 0 0 0 2px rgba(5,7,13,.92), 0 0 0 4px var(--frame), 0 0 22px rgba(108,140,255,.5);
-    animation:nav-cycle 8s ease-in-out infinite;}
-  .mock-nav:nth-child(2)::after{animation-delay:0s;} .mock-nav:nth-child(3)::after{animation-delay:2s;}
-  .mock-nav:nth-child(4)::after{animation-delay:4s;} .mock-nav:nth-child(5)::after{animation-delay:6s;}
-
-  .mock-main{flex:1; position:relative; min-width:0; overflow:hidden;}
-  /* Four stacked mini-screens, one per hotbar slot; same 8s loop and 0/2/4/6s offsets as .mock-nav. */
-  .mock-screen{position:absolute; inset:20px 22px; display:flex; flex-direction:column; justify-content:space-between;
-    opacity:0; pointer-events:none; animation:screen-cycle 8s ease-in-out infinite;}
-  .mock-screen:nth-child(1){animation-delay:0s;} .mock-screen:nth-child(2){animation-delay:2s;}
-  .mock-screen:nth-child(3){animation-delay:4s;} .mock-screen:nth-child(4){animation-delay:6s;}
-  .mock-title{font-family:var(--pix); font-size:10px; letter-spacing:.04em; color:#a3afca; display:flex; align-items:center; gap:8px;}
-  .mock-title::before{content:""; width:7px; height:7px; flex-shrink:0; background:#6c8cff; box-shadow:0 0 9px #6c8cff, inset -2px -2px 0 rgba(0,0,0,.3);}
-  .mock-h{font-family:var(--pix); font-weight:700; font-size:16px; margin-top:8px; filter:drop-shadow(0 2px 0 rgba(0,0,0,.5));}
-  .mock-h b{background:linear-gradient(90deg,#fff,#a9bbff 62%,#cdb4ff); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .mock-h::after{content:""; display:block; width:36px; height:3px; margin:8px 0 2px; background:repeating-linear-gradient(90deg,#6c8cff 0 8px,transparent 8px 11px); box-shadow:0 0 12px rgba(108,140,255,.6);}
-
-  /* inventory panel: bevel + corner brackets */
-  .mock-card,.mock-row,.mock-advice{
-    border:1px solid rgba(255,255,255,.065); border-radius:6px;
-    background:
-      linear-gradient(var(--corner),var(--corner)) left top/9px 2px no-repeat, linear-gradient(var(--corner),var(--corner)) left top/2px 9px no-repeat,
-      linear-gradient(var(--corner),var(--corner)) right top/9px 2px no-repeat, linear-gradient(var(--corner),var(--corner)) right top/2px 9px no-repeat,
-      linear-gradient(var(--corner),var(--corner)) left bottom/9px 2px no-repeat, linear-gradient(var(--corner),var(--corner)) left bottom/2px 9px no-repeat,
-      linear-gradient(var(--corner),var(--corner)) right bottom/9px 2px no-repeat, linear-gradient(var(--corner),var(--corner)) right bottom/2px 9px no-repeat,
-      linear-gradient(180deg, rgba(21,26,42,.82), rgba(11,15,26,.86));
-    box-shadow:inset 1px 1px 0 rgba(255,255,255,.05), inset -1px -1px 0 rgba(0,0,0,.4), 0 10px 24px rgba(0,0,0,.35);
-  }
-  .mock-card{margin-top:10px; padding:10px 13px; font-size:12px; color:#9aa6c0; display:flex; justify-content:space-between; align-items:center;}
-  .mock-card span:last-child{font-family:var(--pix); font-size:10.5px; color:#e4eaff;}
-  .mock-row{display:flex; align-items:center; gap:10px; padding:7px 10px; margin-top:7px; font-size:12px; min-width:0;}
-  .mock-row.on{border-color:rgba(108,140,255,.5); box-shadow:inset 1px 1px 0 rgba(255,255,255,.07), inset -1px -1px 0 rgba(0,0,0,.4), 0 0 18px rgba(108,140,255,.16);}
-
-  /* the chunky pressable PLAY block */
-  .mock-play{align-self:flex-start; margin-top:12px; padding:10px 30px 14px; border-radius:6px; font-family:var(--pix); font-weight:700; font-size:15px; letter-spacing:.08em; color:#fff;
-    background:linear-gradient(180deg,#a9bbff 0%,#6c8cff 42%,#a06cff 100%); text-shadow:0 2px 0 rgba(0,0,0,.38);
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.4), inset 0 -5px 0 rgba(0,0,0,.27), 0 0 0 1px rgba(0,0,0,.55), 0 10px 26px rgba(108,140,255,.4);
-    animation:play-press 2.8s ease-in-out infinite;}
-  @keyframes play-press{0%,70%,100%{transform:translateY(0);} 78%{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.3), inset 0 -2px 0 rgba(0,0,0,.27), 0 0 0 1px rgba(0,0,0,.55), 0 4px 14px rgba(108,140,255,.4);} 88%{transform:translateY(0);}}
-
-  /* XP-bar progress */
-  .mock-xpl{display:flex; justify-content:space-between; margin-top:12px; font-family:var(--pix); font-size:9.5px; color:#a3afca;}
-  .mock-xp{position:relative; height:13px; margin-top:6px; border-radius:3px; background:#04060b; box-shadow:inset 0 2px 5px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.09); overflow:hidden;}
-  .mock-xp b{position:absolute; left:0; top:0; bottom:0; width:12%; border-radius:2px; background:linear-gradient(180deg,#cfeaff 0%,#3fd0ff 22%,#6c8cff 62%,#a06cff 100%); box-shadow:0 0 14px rgba(108,140,255,.7), inset 0 1px 0 rgba(255,255,255,.45); animation:xp-fill 8s ease-in-out infinite;}
-  .mock-xp::after{content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 12px, rgba(0,0,0,.5) 12px 14px);}
-  @keyframes xp-fill{0%{width:10%;} 20%,100%{width:100%;}}
-
-  /* mini-screen building blocks */
-  .mock-grow{flex:1; min-width:0;}
-  .mock-grow b{display:block; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .mock-grow small{display:block; font-size:10.5px; color:#8190ad; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .mock-badge{flex-shrink:0; font-family:var(--pix); font-size:9px; padding:3px 6px; border-radius:3px;}
-  .mock-badge.fabric{background:rgba(63,208,255,.14); color:#3fd0ff;}
-  .mock-badge.forge{background:rgba(255,166,77,.14); color:#ffa64d;}
-  .mock-badge.vanilla{background:rgba(63,185,80,.14); color:#3fb950;}
-  .mock-pill{flex-shrink:0; font-size:10px; font-weight:700; padding:4px 9px; border-radius:4px; background:rgba(255,255,255,.07); color:#9aa6c0; white-space:nowrap; box-shadow:inset 0 1px 0 rgba(255,255,255,.08), inset 0 -2px 0 rgba(0,0,0,.35);}
-  .mock-pill.accent{background:linear-gradient(180deg,#8ea4ff,#6c8cff 45%,#a06cff); color:#fff; text-shadow:0 1px 0 rgba(0,0,0,.35); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.25), 0 0 0 1px rgba(0,0,0,.45);}
-  .mock-pill.ok{background:rgba(63,185,80,.14); color:#3fb950;}
-  /* block icons with bevel */
-  .mock-ico{width:26px; height:26px; border-radius:3px; flex-shrink:0; background:linear-gradient(135deg,#6c8cff,#7a58d8); box-shadow:inset 2px 2px 0 rgba(255,255,255,.25), inset -2px -2px 0 rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.5);}
-  .mock-ico.g{background:linear-gradient(135deg,#3fd0ff,#3b6fd8);}
-  .mock-ico.p{background:linear-gradient(135deg,#a06cff,#e060b0);}
-  .mock-foot{align-self:flex-start; margin-top:10px; padding:8px 14px; border-radius:6px; font-size:11.5px; font-weight:700; color:#9aa6c0;
-    border:1px dashed rgba(255,255,255,.18); background:rgba(255,255,255,.025);}
-  /* inset text field */
-  .mock-search{display:flex; align-items:center; gap:8px; margin-top:10px; padding:8px 11px; border-radius:6px; font-size:12px; color:var(--text);
-    background:#070a12; border:1px solid rgba(108,140,255,.5); box-shadow:inset 0 2px 5px rgba(0,0,0,.6), 0 0 0 2px rgba(108,140,255,.18);}
-  .mock-search::after{content:""; width:2px; height:13px; background:#3fd0ff; animation:caret 1s steps(1) infinite;}
-  .mock-search span{color:#8190ad;}
-  /* slider with a block thumb */
-  .mock-slider{position:relative; height:6px; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.08); margin:14px 2px 6px;}
-  .mock-slider b{position:absolute; left:0; top:0; bottom:0; width:28%; background:linear-gradient(90deg,#6c8cff,#a06cff); animation:mem-fill 8s ease-in-out 6s infinite;}
-  .mock-slider i{position:absolute; top:50%; left:28%; width:12px; height:20px; margin:-10px 0 0 -6px; border-radius:3px;
-    background:linear-gradient(180deg,#a9bbff,#a06cff); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), inset 0 -3px 0 rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.5); animation:mem-thumb 8s ease-in-out 6s infinite;}
-  .mock-memrow{display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; font-size:12px; color:#9aa6c0;}
-  .mock-val{display:inline-grid; font-family:var(--pix); font-size:12px; color:var(--text); font-weight:700;}
-  .mock-val span{grid-area:1/1; text-align:right;}
-  .mock-val .v1{animation:val-a 8s ease-in-out 6s infinite;}
-  .mock-val .v2{opacity:0; animation:val-b 8s ease-in-out 6s infinite;}
-  .mock-advice{margin-top:8px; padding:8px 10px; font-size:11px; line-height:1.45; color:#c9d1d9; border-color:rgba(63,185,80,.3);}
-  /* block lever switch */
-  .mock-switch{flex-shrink:0; position:relative; width:34px; height:17px; border-radius:3px; background:linear-gradient(180deg,#6c8cff,#a06cff); box-shadow:inset 0 2px 5px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.45);}
-  .mock-switch::after{content:""; position:absolute; top:3px; right:3px; width:11px; height:11px; border-radius:2px; background:#fff; box-shadow:inset 0 -2px 0 rgba(0,0,0,.22), 0 1px 3px rgba(0,0,0,.5);}
-
-  /* ---- Features ---- */
-  .section{padding:70px 0;}
-  .section-head{max-width:560px; margin-bottom:44px;}
-  .section-head .eyebrow{margin-bottom:10px;}
-  .section-head h2{font-size:30px; font-weight:800; letter-spacing:-.3px;}
-  .section-head h2::after{content:""; display:block; width:44px; height:4px; margin-top:14px; background:repeating-linear-gradient(90deg,var(--a1) 0 10px,transparent 10px 14px); box-shadow:0 0 14px rgba(108,140,255,.55);}
-  .section-head p{color:var(--dim); margin-top:10px; font-size:15px;}
-
-  .feat-group{display:grid; grid-template-columns:200px 1fr; gap:28px; padding:28px 0; border-top:1px solid var(--panel-border);}
-  .feat-group:last-child{border-bottom:1px solid var(--panel-border);}
-  .feat-cat{font-size:13px; font-weight:700; color:var(--a3); font-family:var(--mono); letter-spacing:.3px;}
-  .feat-list{display:grid; grid-template-columns:1fr 1fr; gap:22px 32px;}
-  .feat-item h3{font-size:15.5px; font-weight:700; margin-bottom:5px;}
-  .feat-item p{font-size:13.5px; color:var(--dim);}
-
-  /* ---- Download ---- */
-  .dl{
-    border-radius:22px; padding:52px 44px;
-    background:linear-gradient(135deg, rgba(108,140,255,.12), rgba(160,108,255,.08));
-    border:1px solid rgba(255,255,255,.08);
-    display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap;
-  }
-  .dl h2{font-size:26px; font-weight:800; margin-bottom:10px;}
-  .dl p{color:var(--dim); font-size:14.5px; max-width:420px;}
-  .dl-note{display:block; font-size:12.5px; color:var(--dim-2); max-width:440px; margin-top:14px; line-height:1.6;}
-  .soon{display:inline-block; margin-left:8px; padding:2px 8px; border-radius:6px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.3px; color:var(--a3); background:rgba(63,208,255,.1); border:1px solid rgba(63,208,255,.3); vertical-align:middle;}
-  .soon-note{margin-top:12px; max-width:520px; font-size:12.5px; color:var(--dim-2);}
-  .dl-version{font-family:var(--mono); font-size:12px; color:var(--a3); margin-top:14px; display:block;}
-
-
-  .dl-actions{display:flex; flex-direction:column; align-items:center; gap:10px;}
-  .dl-all{font-size:12.5px; color:var(--dim); text-decoration:none;}
-  .dl-all:hover{color:var(--text); text-decoration:underline;}
-
-  /* ---- Feedback ---- */
-  .fb{
-    border-radius:22px; padding:44px;
-    background:var(--panel); border:1px solid var(--panel-border);
-    display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center;
-  }
-  .fb h2{font-size:26px; font-weight:800; margin-bottom:10px;}
-  .fb p{color:var(--dim); font-size:14.5px; max-width:520px;}
-  .fb-hint{font-size:13px; margin-top:12px;}
-  .fb-mail{font-family:var(--mono); font-size:14px; color:var(--a3); margin-top:16px; display:block; text-decoration:none; word-break:break-all;}
-  .fb-mail:hover{text-decoration:underline;}
-  .fb-actions{display:flex; flex-direction:column; gap:10px;}
-  .fb-actions .btn{justify-content:center; font-family:inherit;}
-
-
-  /* ---- Brand logo: мягкие эффекты (дыхание свечения, редкий блик, пиксельные искры, прыжок при наведении) ---- */
-  .brand{gap:12px;}
-  .brand-mark{position:relative; display:inline-block; width:32px; height:32px; flex-shrink:0;}
-  .brand-logo-wrap{position:absolute; inset:0; border-radius:9px; overflow:hidden;
-    box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 6px 18px rgba(108,140,255,.32);
-    animation:logo-breathe 5s ease-in-out infinite;}
-  .brand-logo-wrap .brand-logo{display:block; width:100%; height:100%; border-radius:0; box-shadow:none;}
-  .brand-logo-wrap::after{content:""; position:absolute; top:-20%; bottom:-20%; left:-70%; width:38%;
-    background:linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent); transform:skewX(-20deg);
-    animation:logo-sheen 9s ease-in-out 2s infinite;}
-  .brand-fx{position:absolute; inset:0; pointer-events:none;}
-  .brand-fx i{position:absolute; bottom:60%; width:3px; height:3px; background:var(--c,#9fb2ff); opacity:0; box-shadow:0 0 6px var(--c,#9fb2ff);
-    animation:logo-ember 6.5s linear infinite;}
-  .brand-fx i:nth-child(1){left:18%; --c:#8fa6ff; animation-delay:0s;}
-  .brand-fx i:nth-child(2){left:52%; --c:#c4a2ff; animation-delay:2.2s; width:2px; height:2px;}
-  .brand-fx i:nth-child(3){left:80%; --c:#6fdcff; animation-delay:4.3s;}
-  .brand:hover .brand-logo-wrap{animation:logo-breathe 5s ease-in-out infinite, logo-hop .55s steps(5) 1;}
-  .brand:hover .brand-logo-wrap::after{animation:logo-sheen .9s ease-out 1;}
-  .brand-name{font-family:'Monocraft','Manrope',sans-serif; font-weight:700; font-size:15px; letter-spacing:.1em;
-    background:linear-gradient(90deg,#fff,#c9d4ff 60%,#d9c6ff); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  @keyframes logo-breathe{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 6px 16px rgba(108,140,255,.28);} 50%{box-shadow:0 0 0 1px rgba(255,255,255,.18), 0 8px 26px rgba(160,108,255,.5);}}
-  @keyframes logo-sheen{0%{left:-70%;} 12%,100%{left:150%;}}
-  @keyframes logo-ember{0%{transform:translate(0,0); opacity:0;} 12%{opacity:.8;} 70%{opacity:.35;} 100%{transform:translate(var(--dx,6px),-30px); opacity:0;}}
-  .brand-fx i:nth-child(2){--dx:-7px;}
-  @keyframes logo-hop{0%{transform:translateY(0);} 30%{transform:translateY(-4px);} 60%{transform:translateY(0);} 80%{transform:translateY(-1px);} 100%{transform:translateY(0);}}
-
-  /* ---- What's new ---- */
-  .wn{margin-top:18px; border-radius:18px; padding:26px 30px; background:var(--panel); border:1px solid var(--panel-border);}
-  .wn[hidden]{display:none;}
-  .wn-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px;}
-  .wn-head h3{font-size:17px; font-weight:800;}
-  .wn-ver{font-family:var(--mono); font-size:12px; color:var(--a3);}
-  .wn-sec{font-family:var(--mono); font-size:11.5px; letter-spacing:.3px; color:var(--a3); margin:14px 0 6px;}
-  .wn ul{list-style:none; display:grid; gap:8px;}
-  .wn li{position:relative; padding-left:18px; font-size:13.5px; color:var(--dim); line-height:1.55;}
-  .wn li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:2px; background:linear-gradient(135deg,var(--a1),var(--a2));}
-  .wn-more{display:inline-block; margin-top:14px; font-size:12.5px; color:var(--dim); text-decoration:none;}
-  .wn-more:hover{color:var(--text); text-decoration:underline;}
-  @media (max-width:880px){ .wn{padding:22px 20px;} }
-
-  /* ---- Animations ---- */
-  @keyframes twinkle{0%,100%{opacity:0;} 50%{opacity:.85;}}
-  @keyframes ember{0%{transform:translate3d(0,0,0) rotate(45deg); opacity:0;} 10%{opacity:.7;} 85%{opacity:.35;} 100%{transform:translate3d(var(--dx,30px),-380px,0) rotate(225deg); opacity:0;}}
-  @keyframes rise{from{opacity:0; translate:0 18px;} to{opacity:1; translate:0 0;}}
-  @keyframes mock-in{from{opacity:0; scale:.94;} to{opacity:1; scale:1;}}
-  @keyframes float{0%,100%{translate:0 0;} 50%{translate:0 -10px;}}
-  @keyframes shimmer{to{background-position:200% 0;}}
-  @keyframes drift{to{translate:70px 50px;}}
-  @keyframes drift-rev{to{translate:-60px -45px;}}
-  @keyframes nav-cycle{0%{opacity:0;} 6%,22%{opacity:1;} 30%,100%{opacity:0;}}
-  @keyframes icon-cycle{0%{color:var(--dim-2);} 6%,22%{color:#dbe2ff;} 30%,100%{color:var(--dim-2);}}
-  @keyframes screen-cycle{0%,1%{opacity:0; translate:0 10px;} 7%,22%{opacity:1; translate:0 0;} 25%,100%{opacity:0; translate:0 -6px;}}
-  @keyframes caret{50%{opacity:0;}}
-  @keyframes mem-fill{0%,6%{width:28%;} 15%,100%{width:62%;}}
-  @keyframes mem-thumb{0%,6%{left:28%;} 15%,100%{left:62%;}}
-  @keyframes val-a{0%,7%{opacity:1;} 10%,100%{opacity:0;}}
-  @keyframes val-b{0%,9%{opacity:0;} 13%,100%{opacity:1;}}
-  @keyframes play-pulse{
-    0%,100%{box-shadow:0 10px 26px rgba(108,140,255,.35);}
-    50%{box-shadow:0 12px 38px rgba(160,108,255,.6);}
-  }
-  .js .reveal{opacity:0; translate:0 22px; transition:opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1);}
-  .js .reveal.in{opacity:1; translate:0 0;}
-
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none !important; transition:none !important;}
-    html{scroll-behavior:auto;}
-    .js .reveal{opacity:1; translate:none;}
-    .mock-nav:nth-child(2)::after{opacity:1;}
-    .mock-nav:nth-child(2){color:#dbe2ff;}
-    .mock-screen:nth-child(1){opacity:1;}
-    .mock-xp b{width:100%;}
-    .mock-stars i{opacity:.5;}
-    .mock-embers{display:none;}
-  }
-
-  /* ---- Disclaimer ---- */
-  .disclaimer{
-    font-size:12.5px; color:var(--dim-2); line-height:1.7;
-    border-top:1px solid var(--panel-border); padding-top:28px; margin-top:10px;
-  }
-
-  footer{padding:44px 0 60px; border-top:1px solid var(--panel-border); margin-top:20px;}
-  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--dim-2);}
-  .footer-links{display:flex; gap:22px;}
-  .footer-links a:hover{color:var(--text);}
-
-  @media (max-width:400px){
-    .hide-xs{display:none;}
-  }
-
-  @media (max-width:880px){
-    header.hero{grid-template-columns:1fr; padding-top:36px;}
-    .mock{transform:none; order:-1;}
-    h1{font-size:32px;}
-    nav .links{display:none;}
-    .feat-group{grid-template-columns:1fr; gap:12px;}
-    .feat-list{grid-template-columns:1fr;}
-    .dl{padding:36px 26px;}
-    .mock-screen{inset:18px 16px;}
-    .mock-pill.hide-sm{display:none;}
-    .fb{grid-template-columns:1fr; padding:36px 26px;}
-  }
-</style>
+<link rel="canonical" href="https://www.lowlauncher.ru/">
+<link rel="preload" as="font" type="font/woff" href="fonts/monocraft-bold.woff" crossorigin>
+<link rel="stylesheet" href="main.css">
+<script defer src="main.js"></script>
 </head>
-<body>
-
-<div class="bg-orb orb-1"></div>
-<div class="bg-orb orb-2"></div>
-
-<div class="wrap">
-  <nav>
-    <div class="brand">
-      <span class="brand-mark"><span class="brand-logo-wrap"><img class="brand-logo" src="favicon.svg?v=1" alt="" width="32" height="32"></span><span class="brand-fx" aria-hidden="true"><i></i><i></i><i></i></span></span>
-      <span class="brand-name">LOW LAUNCHER</span>
-    </div>
-    <div class="links">
-      <a href="#features">Возможности</a>
-      <a href="#download">Скачать</a>
-      <a href="#feedback">Обратная связь</a>
-      <a href="https://github.com/Groyz-soft/low-launcher" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <a class="btn btn-primary" href="#download">Скачать</a>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 4.2l9-1.3v8.4H1zm10.6-1.5L23 1v10.3H11.6zM1 12.9h9v8.2l-9-1.3zm10.6 0H23V23l-11.4-1.7z"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .4a11.9 11.9 0 0 0-3.77 23.18c.6.1.82-.26.82-.57v-2.22c-3.34.73-4.04-1.41-4.04-1.41-.54-1.38-1.33-1.75-1.33-1.75-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.91 0-1.3.47-2.38 1.23-3.22-.12-.31-.53-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.6 11.6 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.18a4.67 4.67 0 0 1 1.24 3.22c0 4.6-2.81 5.61-5.48 5.91.43.37.81 1.1.81 2.23v3.26c0 .32.22.69.83.57A11.9 11.9 0 0 0 12 .4Z"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5-10-5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="mods" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 1 1 6 0h5v5a3 3 0 1 0 0 6v6h-5a3 3 0 0 0-6 0H3v-6a3 3 0 1 0 0-6z"/></symbol>
+ <symbol id="palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 5-4 3-7 3-5 0 3 7-3 7Z"/><path stroke-width="2.8" d="M6 12h.1M9 7h.1M15 7h.1M18 11h.1"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6m0 4v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></symbol>
+</svg>
+<a class="skip" href="#features">Перейти к возможностям</a>
+<header class="hero">
+ <picture class="sky"><source media="(max-width:505px)" srcset="images/vertical.webp"><source media="(max-width:760px)" srcset="images/mid.webp"><source media="(max-width:1090px)" srcset="images/tablet.webp"><img src="images/sky.webp" alt="" width="1680" height="912" fetchpriority="high"></picture>
+ <div class="topbar wrap">
+  <a class="wordmark" href="#top"><img src="favicon.svg" width="31" height="31" alt="">LOW LAUNCHER</a>
+  <nav aria-label="Основное меню" id="nav">
+   <a href="#features">Возможности</a>
+   <a href="#download">Что нового</a>
+   <a href="#feedback">Помощь</a>
   </nav>
-
-  <header class="hero">
-    <div>
-      <div class="eyebrow">LOW LAUNCHER · MINECRAFT JAVA EDITION</div>
-      <h1>Твои сборки <span>Minecraft</span> в одном окне</h1>
-      <p class="lead">
-        Выбирай версию, ставь моды с Modrinth и играй по нику или через Ely.by. У каждой сборки свои миры, настройки и моды.
-      </p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#download">Скачать для Windows</a>
-        <a class="btn btn-ghost" href="https://github.com/Groyz-soft/low-launcher" target="_blank" rel="noopener">Смотреть на GitHub</a>
-      </div>
-      <div class="hero-note">Windows 10/11 x64 · бесплатно · автообновление без напоминаний</div>
-      <div class="soon-note">Вход через Microsoft появится после одобрения заявки в Mojang — пока доступны оффлайн-режим и Ely.by.</div>
-    </div>
-
-    <div class="mock" aria-hidden="true">
-      <canvas class="mock-scene" id="mockScene"></canvas>
-      <div class="mock-stars" id="mockStars"></div>
-      <div class="mock-embers" id="mockEmbers"></div>
-      <div class="mock-vig"></div>
-      <div class="mock-bar">
-        <div class="mock-wtitle"><img src="favicon.svg?v=1" alt="">LOW LAUNCHER</div>
-        <div class="mock-wctl"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
-      </div>
-      <div class="mock-body">
-        <div class="mock-side">
-          <img class="mock-logo" src="favicon.svg?v=1" alt="">
-          <div class="mock-nav"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <div class="mock-nav"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
-          <div class="mock-nav"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
-          <div class="mock-nav"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div>
-        </div>
-        <div class="mock-main">
-          <div class="mock-screen">
-            <div>
-              <div class="mock-title">ДОБРО ПОЖАЛОВАТЬ</div>
-              <div class="mock-h">Играть на <b>Fabric 26.3</b></div>
-              <div class="mock-card"><span>Аккаунт</span><span>Ely.by ✓</span></div>
-              <div class="mock-xpl"><span>Загрузка ресурсов</span><span>готово</span></div>
-              <div class="mock-xp"><b></b></div>
-            </div>
-            <div class="mock-play">ИГРАТЬ</div>
-          </div>
-
-          <div class="mock-screen">
-            <div>
-              <div class="mock-title">МОИ СБОРКИ</div>
-              <div class="mock-h">Свои моды <b>у каждой</b></div>
-              <div class="mock-row on"><span class="mock-badge fabric">Fabric</span><div class="mock-grow"><b>Выживание</b><small>1.21 · 42 мода</small></div><span class="mock-pill hide-sm">Миры</span></div>
-              <div class="mock-row"><span class="mock-badge forge">Forge</span><div class="mock-grow"><b>Моды на пвп</b><small>1.20.1 · 18 модов</small></div><span class="mock-pill hide-sm">Миры</span></div>
-              <div class="mock-row hide-xs"><span class="mock-badge vanilla">Vanilla</span><div class="mock-grow"><b>Фармы</b><small>1.21 · без модов</small></div><span class="mock-pill hide-sm">Миры</span></div>
-            </div>
-            <div class="mock-foot">+ Создать сборку</div>
-          </div>
-
-          <div class="mock-screen">
-            <div>
-              <div class="mock-title">МОДЫ · MODRINTH</div>
-              <div class="mock-search"><span>🔍</span>sodium</div>
-              <div class="mock-row"><span class="mock-ico"></span><div class="mock-grow"><b>Sodium</b><small>Быстрая графика</small></div><span class="mock-pill accent">Установить</span></div>
-              <div class="mock-row"><span class="mock-ico g"></span><div class="mock-grow"><b>Lithium</b><small>Быстрее игра и сервер</small></div><span class="mock-pill ok">Установлено ✓</span></div>
-              <div class="mock-row"><span class="mock-ico p"></span><div class="mock-grow"><b>Iris Shaders</b><small>Доступно обновление</small></div><span class="mock-pill accent">Обновить</span></div>
-            </div>
-            <div class="mock-foot">Проверить обновления</div>
-          </div>
-
-          <div class="mock-screen">
-            <div>
-              <div class="mock-title">НАСТРОЙКИ</div>
-              <div class="mock-h">Память <b>под сборку</b></div>
-              <div class="mock-memrow"><span>Выделено</span><span class="mock-val"><span class="v1">3 ГБ</span><span class="v2">6 ГБ</span></span></div>
-              <div class="mock-slider"><b></b><i></i></div>
-              <div class="mock-advice">Рекомендуем 6 ГБ для сборки «Выживание» (модов: 42)</div>
-              <div class="mock-row"><div class="mock-grow"><b>Копии миров</b></div><span class="mock-switch"></span></div>
-              <div class="mock-row"><div class="mock-grow"><b>Прятать при игре</b></div><span class="mock-switch"></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <section class="section" id="features">
-    <div class="section-head reveal">
-      <div class="eyebrow">ВОЗМОЖНОСТИ</div>
-      <h2>Всё, что нужно для запуска — в одном окне</h2>
-      <p>Без рекламы, без лишних кликов до кнопки «Играть».</p>
-    </div>
-
-    <div class="feat-group reveal">
-      <div class="feat-cat">АККАУНТ</div>
-      <div class="feat-list">
-        <div class="feat-item">
-          <h3>Вход через Microsoft <span class="soon">скоро</span></h3>
-          <p>Играйте на лицензионном Minecraft: Java Edition. Вход открывается на официальной странице Microsoft в браузере — пароль лаунчер не видит. Заработает после одобрения заявки в Mojang.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Вход через Ely.by</h3>
-          <p>Вход прямо в лаунчере с поддержкой 2FA. Пароль отправляется напрямую в Ely.by и не сохраняется. Сессию защищает Windows.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Скины в мультиплеере</h3>
-          <p>Включите скины Ely.by для нужной сборки. Как их видят другие игроки, зависит от сервера и установленных у них модов.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="feat-group reveal">
-      <div class="feat-cat">СБОРКИ</div>
-      <div class="feat-list">
-        <div class="feat-item">
-          <h3>Изолированные папки модов</h3>
-          <p>Можно держать «Выживание» и «Фармы» на одной версии — у каждой сборки своя папка модов, миров и настроек.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Vanilla, Fabric, Forge, NeoForge</h3>
-          <p>Установка версии и загрузчика — два клика, файлы качаются напрямую с официальных серверов.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Экспорт и импорт</h3>
-          <p>Сборка целиком сохраняется в .zip — можно перенести на другой компьютер или отдать другу.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Копии миров</h3>
-          <p>Перед запуском лаунчер сохраняет изменённые миры в архив. Любую копию можно восстановить, а прежнее состояние мира при этом не теряется.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Модпаки в один клик</h3>
-          <p>Модпак с Modrinth ставится сразу как новая сборка — версия, загрузчик и моды подбираются сами.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="feat-group reveal">
-      <div class="feat-cat">МОДЫ</div>
-      <div class="feat-list">
-        <div class="feat-item">
-          <h3>Поиск прямо в лаунчере</h3>
-          <p>Моды, ресурспаки и шейдеры с Modrinth — без похода на сайт и без ручного переноса файлов.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Зависимости подтягиваются сами</h3>
-          <p>Если мод требует библиотеку — она ставится автоматически вместе с ним.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Обновление модов в один клик</h3>
-          <p>Лаунчер сверяет установленные моды с Modrinth и показывает, что устарело. Обновить можно по одному или все сразу.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="feat-group reveal">
-      <div class="feat-cat">И ЕЩЁ</div>
-      <div class="feat-list">
-        <div class="feat-item">
-          <h3>Темы оформления</h3>
-          <p>Пиксельный мир на фоне: ночное небо, блочные холмы, факелы. Несколько готовых тем или свои цвета — на выбор.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Автоматический подбор Java</h3>
-          <p>Лаунчер проверяет, какая Java нужна сборке, и скачивает её, если подходящей версии нет на компьютере.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Discord Rich Presence</h3>
-          <p>Показывает друзьям, во что вы играете, — по желанию.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Автообновление</h3>
-          <p>Лаунчер загружает обновления с GitHub в фоне. После проверки подписи предложит обновиться и продолжить работу или обновиться и выйти. Можно перезапустить сразу.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Разбор вылетов</h3>
-          <p>Если игра вылетела, лаунчер простыми словами объясняет причину (не хватило памяти, не та Java, конфликт модов) и подсказывает, что делать.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Подсказка по памяти</h3>
-          <p>Лаунчер рекомендует объём оперативной памяти под вашу сборку и компьютер — гадать с ползунком не нужно.</p>
-        </div>
-        <div class="feat-item">
-          <h3>Удобная консоль</h3>
-          <p>Лог игры можно выделять и копировать, фильтровать по уровню, искать по тексту и сохранять в файл.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="download">
-    <div class="dl reveal">
-      <div>
-        <h2>Скачать LOW Launcher</h2>
-        <p>Windows 10 и 11 x64. Если у вас 1.8.1, дождитесь загрузки обновления и закройте лаунчер. Затем откройте LOW Launcher через ярлык и войдите заново. Если обновление не пришло, скачайте установщик здесь.</p>
-        <span class="dl-note">Windows может показать предупреждение SmartScreen. У установщика пока нет подписи издателя Windows. Скачивайте его только из официального релиза на GitHub.</span>
-        <span class="dl-version" id="dlVersion">v2.2.0 · Windows x64</span>
-      </div>
-      <div class="dl-actions">
-        <a class="btn btn-primary" id="dlBtn" href="https://github.com/Groyz-soft/low-launcher/releases/download/v2.2.0/LOW-Launcher-2.2.0-x64-setup.exe">Скачать для Windows ↓</a>
-        <a class="dl-all" href="https://github.com/Groyz-soft/low-launcher/releases" target="_blank" rel="noopener">Все релизы</a>
-      </div>
-    </div>
-
-    <div class="wn reveal" id="whatsNew" hidden>
-      <div class="wn-head"><h3>Что нового</h3><span class="wn-ver" id="wnVer"></span></div>
-      <div id="wnBody"></div>
-      <a class="wn-more" href="https://github.com/Groyz-soft/low-launcher/releases" target="_blank" rel="noopener">История версий на GitHub →</a>
-    </div>
-  </section>
-
-  <section class="section" id="feedback">
-    <div class="fb reveal">
-      <div>
-        <div class="eyebrow" style="margin-bottom:10px">ОБРАТНАЯ СВЯЗЬ</div>
-        <h2>Нашли баг или есть идея?</h2>
-        <p>Напишите нам на почту — отвечаем на вопросы, разбираем вылеты и читаем предложения по улучшению лаунчера.</p>
-        <p class="fb-hint">Если что-то сломалось, приложите версию лаунчера и журнал ошибки — так разберёмся быстрее.</p>
-        <a class="fb-mail" href="mailto:lowlauncher.support@gmail.com">lowlauncher.support@gmail.com</a>
-      </div>
-      <div class="fb-actions">
-        <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=lowlauncher.support@gmail.com&su=LOW%20Launcher%20%E2%80%94%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C" target="_blank" rel="noopener">Написать письмо</a>
-        <button class="btn btn-ghost" type="button" id="copyMail">Скопировать адрес</button>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p class="disclaimer">
-      LOW Launcher не связан с Mojang AB, Microsoft или Minecraft и не одобрен ими. «Minecraft» — товарный знак Mojang Synergies AB / Microsoft.
-      LOW Launcher — независимый инструмент для запуска игры, использующий официальные ресурсы Mojang для загрузки версий Minecraft; сами файлы игры не изменяются и не распространяются в составе лаунчера.
-      Вход через Microsoft ожидает одобрения Mojang. Для игры на лицензии требуется купленная Minecraft: Java Edition.
-      Поддержка стороннего входа реализована через открытый протокол Ely.by — независимый сервис учётных записей.
-    </p>
-    <div class="footer-row" style="margin-top:26px">
-      <div class="footer-links">
-        <a href="https://github.com/Groyz-soft/low-launcher" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/Groyz-soft/low-launcher/releases/latest" target="_blank" rel="noopener">Releases</a>
-        <a href="mailto:lowlauncher.support@gmail.com">Связаться с нами</a>
-      </div>
-      <div>© LOW Launcher</div>
-    </div>
-  </footer>
-</div>
-
-<script>
-  (function(){
-    var btn=document.getElementById('copyMail'), email='lowlauncher.support@gmail.com';
-    btn.addEventListener('click',function(){
-      function done(){ btn.textContent='Скопировано ✓'; setTimeout(function(){btn.textContent='Скопировать адрес';},2000); }
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(email).then(done,fallback);
-      } else fallback();
-      function fallback(){
-        var t=document.createElement('textarea'); t.value=email; t.style.position='fixed'; t.style.opacity='0';
-        document.body.appendChild(t); t.select();
-        try{document.execCommand('copy'); done();}catch(e){}
-        document.body.removeChild(t);
-      }
-    });
-  })();
-</script>
-<script>
-  // Прямая ссылка на .exe из последнего релиза GitHub
-  (function(){
-    var REPO='Groyz-soft/low-launcher';
-    var btn=document.getElementById('dlBtn'), ver=document.getElementById('dlVersion');
-    var KEY='low_latest_220', TTL=10*60*1000;
-
-    function apply(rel){
-      if(!/^v2\.\d+\.\d+$/.test(rel.tag_name)) return;
-      var name='LOW-Launcher-'+rel.tag_name.slice(1)+'-x64-setup.exe';
-      var url='https://github.com/'+REPO+'/releases/download/'+rel.tag_name+'/'+name;
-      var assets=(rel.assets||[]).filter(function(a){return a.name===name && a.browser_download_url===url;});
-      var pick=assets[0];
-
-      if(!pick) return;
-      btn.href=pick.browser_download_url;
-      btn.removeAttribute('target'); btn.removeAttribute('rel');
-      btn.textContent='Скачать для Windows ↓';
-      var mb=pick.size?(pick.size/1048576).toFixed(0)+' МБ':'';
-      var date=rel.published_at?new Date(rel.published_at).toLocaleDateString('ru-RU'):'';
-      ver.textContent=[rel.tag_name, date, mb].filter(Boolean).join(' · ');
-      renderNotes(rel);
-    }
-
-    // Заметки релиза (Markdown из RELEASE.md) показываем как простой список. Только textContent:
-    // текст приходит из внешнего источника, поэтому никакого innerHTML.
-    function clean(t){ return t.replace(/\*\*(.+?)\*\*/g,'$1').replace(/`([^`]+)`/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').trim(); }
-    function renderNotes(rel){
-      var box=document.getElementById('whatsNew'), body=document.getElementById('wnBody');
-      if(!box||!body||!rel.body) return;
-      var lines=String(rel.body).split(/\r?\n/), ul=null, count=0;
-      body.textContent='';
-      for(var i=0;i<lines.length;i++){
-        var l=lines[i].trim(), m;
-        if(!l||/^#\s/.test(l)) continue;
-        if((m=/^#{2,3}\s+(.*)$/.exec(l))){
-          if(/установк|загрузк|install/i.test(m[1])) break;
-          var h=document.createElement('div'); h.className='wn-sec'; h.textContent=clean(m[1]).toUpperCase(); body.appendChild(h); ul=null; continue;
-        }
-        if((m=/^[-*]\s+(.*)$/.exec(l))){
-          if(!ul){ ul=document.createElement('ul'); body.appendChild(ul); }
-          var li=document.createElement('li'); li.textContent=clean(m[1]); ul.appendChild(li); count++;
-        }
-      }
-      if(!count) return;
-      document.getElementById('wnVer').textContent=rel.tag_name||'';
-      box.hidden=false;
-    }
-
-    try{
-      var c=JSON.parse(sessionStorage.getItem(KEY)||'null');
-      if(c&&Date.now()-c.t<TTL){ apply(c.d); return; }
-    }catch(e){}
-
-    fetch('https://api.github.com/repos/'+REPO+'/releases/latest',{headers:{'Accept':'application/vnd.github+json'}})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(rel){
-        apply(rel);
-        try{ sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:{tag_name:rel.tag_name,published_at:rel.published_at,body:rel.body,assets:(rel.assets||[]).map(function(a){return{name:a.name,size:a.size,browser_download_url:a.browser_download_url};})}})); }catch(e){}
-      })
-      .catch(function(){ /* остаётся ссылка на страницу Releases */ });
-  })();
-</script>
-<script>
-  // Пиксельный мир в макете: тот же приём, что в самом лаунчере. Рисуется один раз на маленьком
-  // canvas и растягивается без сглаживания, поэтому выглядит «блочно» и почти ничего не стоит.
-  (function(){
-    var cv=document.getElementById('mockScene'); if(!cv||!cv.getContext) return;
-    var box=cv.parentNode, ctx=cv.getContext('2d'), PX=3;
-    function rng(seed){var a=seed>>>0;return function(){a=(a+0x6d2b79f5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
-    function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
-    function rgb(c,a){return'rgba('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+','+(a==null?1:a)+')';}
-    function noiseFn(cols,r){function oct(step){var pts=[];for(var i=0;i<Math.ceil(cols/step)+3;i++)pts.push(r());return function(x){var i=Math.floor(x/step),t=x/step-i,s=t*t*(3-2*t);return pts[i]*(1-s)+pts[i+1]*s;};}var big=oct(46),small=oct(15);return function(x){return .68*big(x)+.32*small(x);};}
-    var A1=[108,140,255],A2=[160,108,255],A3=[63,208,255];
-    function draw(){
-      var W=Math.max(40,Math.ceil(box.clientWidth/PX)), H=Math.max(40,Math.ceil(box.clientHeight/PX));
-      cv.width=W; cv.height=H; ctx.imageSmoothingEnabled=false;
-      var r=rng(20261025), top=[4,6,12], mid=[8,12,24], hor=mix([12,17,34],A1,.2), y, i;
-      for(y=0;y<H;y++){var t=y/(H-1), c=t<.55?mix(top,mid,t/.55):mix(mid,hor,(t-.55)/.45); ctx.fillStyle=rgb(c); ctx.fillRect(0,y,W,1);}
-      var sc=Math.round(W*H/330);
-      for(i=0;i<sc;i++){var x=Math.floor(r()*W), yy=Math.floor(Math.pow(r(),1.5)*H*.7), b=r(); ctx.fillStyle=rgb(b>.9?mix([255,255,255],A3,.35):[200,212,240],.18+b*.6); ctx.fillRect(x,yy,1,1);}
-      var moon=11, mx=Math.round(W*.8), my=Math.round(H*.15);
-      var halo=ctx.createRadialGradient(mx+moon/2,my+moon/2,2,mx+moon/2,my+moon/2,46); halo.addColorStop(0,rgb(mix([210,222,255],A3,.35),.2)); halo.addColorStop(1,rgb(A3,0));
-      ctx.fillStyle=halo; ctx.fillRect(mx-50,my-50,moon+100,moon+100);
-      ctx.fillStyle=rgb([222,230,247]); ctx.fillRect(mx,my,moon,moon);
-      ctx.fillStyle=rgb([196,207,232]); [[2,2,3,2],[7,1,2,3],[4,6,3,3],[8,8,2,2],[1,8,2,2]].forEach(function(q){ctx.fillRect(mx+q[0],my+q[1],q[2],q[3]);});
-      ctx.fillStyle=rgb([246,249,255]); ctx.fillRect(mx,my,moon,1); ctx.fillRect(mx,my,1,moon);
-      var layers=[{base:.30,amp:.20,bw:4,color:mix([11,17,34],A1,.12),rim:.30},{base:.19,amp:.15,bw:4,color:mix([8,12,25],A2,.10),rim:.20},{base:.08,amp:.10,bw:3,color:mix([5,7,14],A1,.05),rim:0}], front=[];
-      layers.forEach(function(L,li){
-        var n=noiseFn(W,r);
-        for(var x=0;x<W;x+=L.bw){var h=(L.base+L.amp*n(x))*H; h=Math.round(h/2)*2; var y0=H-h; ctx.fillStyle=rgb(L.color); ctx.fillRect(x,y0,L.bw,h);
-          if(L.rim>0){ctx.fillStyle=rgb(A3,L.rim*.5); ctx.fillRect(x,y0,L.bw,1);} if(li===2) front.push([x,y0]);}
-        if(li<2){var hz=ctx.createLinearGradient(0,H*(.55-li*.1),0,H); hz.addColorStop(0,rgb(hor,0)); hz.addColorStop(1,rgb(hor,.16)); ctx.fillStyle=hz; ctx.fillRect(0,H*(.55-li*.1),W,H);}
-      });
-      var tc=mix([5,7,14],A1,.1), placed=[];
-      for(i=0;i<9;i++){var p=front[Math.floor(r()*front.length)]; if(!p) continue; var tx=p[0], ty=p[1]; if(placed.some(function(q){return Math.abs(q-tx)<34;})) continue; placed.push(tx);
-        var k=2; ctx.fillStyle=rgb(tc); ctx.fillRect(tx,ty-4*k,k,4*k); ctx.fillRect(tx-2*k,ty-6*k,5*k,2*k); ctx.fillRect(tx-k,ty-8*k,3*k,2*k);}
-      [.28,.62].forEach(function(f){var p=front[Math.min(front.length-1,Math.floor(front.length*f))]; if(!p) return; var x=p[0], y=p[1];
-        var g=ctx.createRadialGradient(x+1,y-6,1,x+1,y-6,20); g.addColorStop(0,'rgba(255,176,70,.26)'); g.addColorStop(1,'rgba(255,176,70,0)'); ctx.fillStyle=g; ctx.fillRect(x-22,y-28,46,46);
-        ctx.fillStyle=rgb([54,36,22]); ctx.fillRect(x,y-5,2,5); ctx.fillStyle=rgb([255,190,80]); ctx.fillRect(x,y-8,2,3); ctx.fillStyle=rgb([255,240,170]); ctx.fillRect(x,y-8,1,1);});
-    }
-    function particles(){
-      var r=rng(777), st=document.getElementById('mockStars'), em=document.getElementById('mockEmbers'), i, e;
-      for(i=0;i<14;i++){e=document.createElement('i'); e.style.left=(r()*100).toFixed(1)+'%'; e.style.top=(r()*55).toFixed(1)+'%'; e.style.setProperty('--dur',(3+r()*5).toFixed(1)+'s'); e.style.setProperty('--delay',(-r()*8).toFixed(1)+'s'); st.appendChild(e);}
-      var cols=['#6c8cff','#a06cff','#3fd0ff'];
-      for(i=0;i<7;i++){e=document.createElement('i'); e.style.left=(r()*100).toFixed(1)+'%'; e.style.setProperty('--dur',(14+r()*12).toFixed(1)+'s'); e.style.setProperty('--delay',(-r()*24).toFixed(1)+'s'); e.style.setProperty('--dx',((r()-.5)*90).toFixed(0)+'px'); e.style.setProperty('--c',cols[i%3]); em.appendChild(e);}
-    }
-    draw(); particles();
-    var tm; window.addEventListener('resize',function(){clearTimeout(tm); tm=setTimeout(draw,200);});
-  })();
-</script>
-<script>
-  // Плавное появление блоков при прокрутке
-  (function(){
-    var els=document.querySelectorAll('.reveal');
-    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    },{threshold:.12, rootMargin:'0px 0px -6% 0px'});
-    els.forEach(function(e){io.observe(e);});
-  })();
-</script>
-</body>
-</html>
+  <a class="github" href="https://github.com/Groyz-soft/low-launcher" aria-label="LOW Launcher на GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg class="arrow"><use href="#up"/></svg></a>
+  <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav" hidden><span></span><span></span></button>
+ </div>
+ <div class="intro">
+  <div class="emblem" aria-hidden="true"><div class="orbit"><i></i><i></i><i></i><i></i></div><img src="images/crystal.png" width="224" height="224" alt=""></div>
+  <h1>LOW LAUNCHER</h1>
+  <p>Бесплатный лаунчер для Minecraft. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;играй с&nbsp;друзьями.</p>
+  <a class="button" id="dlBtn" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v2.2.0/LOW-Launcher-2.2.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
+  <div class="spec"><a href="#download" data-version>v2.2.0</a><span>Windows 10/11 x64</span><span data-size>27 МБ</span></div>
+ </div>
+ <a href="#features" class="scroll" aria-label="Посмотреть интерфейс"><svg viewBox="0 0 28 20"><path d="M3 3h4v3h4v3h6V6h4V3h4M7 12h4v3h6v-3h4"/></svg></a>
+</header>
+<main>
+ <section class="wrap features" id="features" aria-labelledby="galleryTitle">
+  <div class="kicker"><b></b>Возможности</div>
+  <h2 id="galleryTitle">Внутри лаунчера</h2>
+  <div class="gallery">
+   <div class="modes" role="group" aria-label="Разделы лаунчера">
+    <button class="mode active" aria-pressed="true" data-panel="play"><svg><use href="#play"/></svg><span>Запуск</span></button>
+    <p>Укажи ник или войди через Ely.by с поддержкой 2FA. Выбери сборку и нажми «Играть».</p>
+    <button class="mode" aria-pressed="false" data-panel="versions"><svg><use href="#layers"/></svg><span>Сборки</span></button>
+    <p>Vanilla, Fabric, Forge и NeoForge. Для каждой сборки — отдельная папка с мирами, модами и настройками.</p>
+    <button class="mode" aria-pressed="false" data-panel="mods"><svg><use href="#mods"/></svg><span>Моды</span></button>
+    <p>Ищи моды, шейдеры, ресурспаки и модпаки на Modrinth. Зависимости установятся автоматически. Обновляй моды по одному или все сразу.</p>
+    <button class="mode" aria-pressed="false" data-panel="customize"><svg><use href="#palette"/></svg><span>Темы</span></button>
+    <p>Выбери готовую тему или настрой свои цвета, свечение и пиксельный фон лаунчера.</p>
+   </div>
+   <div class="screens">
+    <a class="screen" href="images/play.webp" data-screen="play"><img alt="Выбор аккаунта и сборки на вкладке «Играть»" src="images/play.webp" width="1160" height="754"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+    <a class="screen" href="images/versions.webp" data-screen="versions"><img alt="Создание сборки и список установленных версий" src="images/versions.webp" width="1160" height="754" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+    <a class="screen" href="images/mods.webp" data-screen="mods"><img alt="Каталог модов Modrinth для выбранной сборки" src="images/mods.webp" width="1160" height="754" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+    <a class="screen" href="images/customize.webp" data-screen="customize"><img alt="Настройки оформления с темой «Закат»" src="images/customize.webp" width="1160" height="754" loading="lazy"><svg aria-hidden="true"><use href="#expand"/></svg></a>
+   </div>
+  </div>
+  <dialog id="zoom" aria-label="Снимок интерфейса"><form method="dialog"><button aria-label="Закрыть" autofocus><svg><use href="#x"/></svg></button></form><div class="zoompan" tabindex="0" aria-label="Область просмотра"><img alt=""></div></dialog>
+  <div class="extras">
+   <article><img src="images/chest.svg" alt="" width="52" height="52"><h3>Копии миров</h3><p>Перед игрой лаунчер сохраняет изменённые миры. Можно вернуться к прежней копии.</p></article>
+   <article><img src="images/potion.svg" alt="" width="52" height="52"><h3>Подбор Java</h3><p>Лаунчер сам находит подходящую версию Java или скачивает её для сборки.</p></article>
+   <article><img src="images/pick.svg" alt="" width="52" height="52"><h3>Проверка файлов</h3><p>Перед запуском лаунчер проверяет файлы игры и восстанавливает повреждённые.</p></article>
+  </div>
+ </section>
+ <section id="download" class="wrap release" aria-labelledby="releaseTitle">
+  <div class="kicker"><b></b>Обновления</div>
+  <div class="release-head">
+   <div><h2 id="releaseTitle">Что нового <span id="wnVer" data-version>v2.2.0</span></h2>
+   <p id="dlVersion">Windows 10/11 x64 · 27 МБ</p></div>
+   <a class="button" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v2.2.0/LOW-Launcher-2.2.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
+  </div>
+  <div id="whatsNew">
+   <div id="wnBody"><ul>
+    <li>Уведомление об обновлении можно закрыть и продолжить играть. Проверенная версия установится при выходе.</li>
+    <li>Лаунчер читает версию Java из её файлов, когда это возможно. Поиск и подбор Java перенесены на Rust.</li>
+    <li>Появилась анимированная заставка с кристаллом над озером и обновился установщик Windows.</li>
+   </ul></div>
+   <a class="text-link" href="https://github.com/Groyz-soft/low-launcher/releases">Все выпуски на GitHub <svg><use href="#up"/></svg></a>
+  </div>
+  <p class="notice">У установщика пока нет подписи издателя Windows, поэтому SmartScreen может показать предупреждение. Скачивай файл только из официального релиза LOW Launcher на GitHub.</p>
+ </section>
+ <section id="feedback" class="wrap help" aria-labelledby="helpTitle">
+  <div class="contact">
+   <div class="kicker"><b></b>Поддержка</div>
+   <h2 id="helpTitle">Нужна помощь?</h2>
+   <p>Если игра не запускается, пришли версию лаунчера и текст ошибки. Не отправляй пароли и токены.</p>
+   <div class="address"><a href="mailto:lowlauncher.support@gmail.com">lowlauncher.support@gmail.com</a>
+    <button type="button" id="copyMail" aria-label="Скопировать адрес" title="Скопировать адрес" hidden><svg><use href="#copy"/></svg></button><span role="status" id="copied"></span></div>
+   <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lowlauncher.support@gmail.com&amp;su=LOW%20Launcher" class="text-link">Написать в Gmail <svg><use href="#up"/></svg></a>
+  </div>
+  <div class="faq">
+   <details><summary>Как запустить Minecraft в первый раз?</summary><p>Скачай установщик для Windows x64 и открой файл .exe. В лаунчере укажи ник или войди через Ely.by. Перейди в «Версии», выбери загрузчик и версию Minecraft, задай имя и нажми «Создать сборку». Вернись на вкладку «Играть».</p></details>
+   <details><summary>Доступен ли вход через Microsoft?</summary><p>Пока ждём одобрения Mojang. Для серверов с проверкой лицензии нужна купленная Minecraft: Java Edition. По нику и через Ely.by можно играть в одиночном режиме и на серверах, которые поддерживают такой вход.</p></details>
+   <details><summary>Как включить скины Ely.by на сервере?</summary><p>Открой «Версии» и включи «Скины Ely.by» рядом с нужной сборкой. Эта экспериментальная настройка доступна для Fabric, Forge и NeoForge и действует только в выбранной сборке.</p></details>
+   <details><summary>Как перенести сборку на другой ПК?</summary><p>На вкладке «Версии» нажми «Экспорт» рядом с нужной сборкой. Перенеси полученный ZIP на другой компьютер и выбери «Импортировать сборку из .zip» на той же вкладке.</p></details>
+   <details><summary>Как работают обновления?</summary><p>Начиная с 2.2.0 можно закрыть уведомление и играть дальше. Лаунчер скачает обновление в фоне, проверит подпись и установит его при выходе. Чтобы установить сразу, нажми «Перезапустить».</p><p>Версии 2.0.1–2.1.1 ещё раз попросят подтвердить обновление. В 1.8.1 дождись загрузки, закрой лаунчер и снова открой его через ярлык. Потребуется войти заново. Если обновление не пришло, <a href="#download">скачай установщик</a>.</p></details>
+   <details><summary>Что можно настроить для игры?</summary><p>В настройках можно выбрать Java вручную, изменить разрешение окна игры и выделить память по подсказке лаунчера. Если открыт Discord и разрешён показ активности, друзья смогут увидеть, во что ты играешь.</p></details>
+   <details><summary>Что делать, если игра вылетает?</summary><p>Проверь подсказку лаунчера после вылета. Если недавно добавлял моды, проверь их совместимость с загрузчиком и версией Minecraft. В настройках можно включить консоль, найти ошибку и сохранить журнал.</p></details>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <div class="bottom">
+  <a class="wordmark" href="#top"><img src="favicon.svg" alt="" width="27" height="27">LOW LAUNCHER</a>
+  <a href="https://github.com/Groyz-soft/low-launcher">GitHub</a>
+  <a href="https://github.com/Groyz-soft/low-launcher/releases">Все версии</a>
+  <a href="#top">Наверх ↑</a>
+ </div>
+ <p>LOW Launcher — независимый проект. Он не связан с Mojang AB или Microsoft и не одобрен ими. Minecraft — товарный знак Mojang Synergies AB / Microsoft. Файлы игры загружаются с официальных серверов и не распространяются с лаунчером. Ely.by — независимый сервис учётных записей.</p>
+</footer>
+</body></html>
