@@ -17,7 +17,10 @@
 <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/main.css">
+<link rel="stylesheet" href="/main.css?v=night1">
+<link rel="stylesheet" href="/motion.css?v=night1">
+<script>try{if(localStorage.getItem('low-still')==='1')document.documentElement.setAttribute('data-quiet','')}catch{}</script>
+<script defer src="/night.js?v=night1"></script>
 <style>
 .hero{min-height:680px;height:100dvh}
 .hero h1{font-size:clamp(80px,9vw,140px)}
@@ -31,10 +34,17 @@
 </head>
 <body>
 <main class="hero">
- <picture class="sky"><source media="(max-width:505px)" srcset="/images/vertical.webp"><source media="(max-width:760px)" srcset="/images/mid.webp"><source media="(max-width:1090px)" srcset="/images/tablet.webp"><img src="/images/sky.webp" alt=""></picture>
+ <div class="scene" aria-hidden="true">
+  <div class="layer sky"></div>
+  <div class="layer valley"></div>
+  <div class="layer woods"></div>
+ </div>
+ <button type="button" class="motion-toggle" aria-label="Остановить анимацию" hidden>
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="resume" d="m6 4 9 6-9 6Z"/></svg>
+ </button>
  <div class="intro">
-  <div class="emblem" aria-hidden="true"><div class="orbit"><i></i><i></i><i></i><i></i></div><img src="/images/crystal.png" width="224" height="224" alt=""></div>
-  <h1>404</h1>
+  <div class="emblem" aria-hidden="true"><span class="comet"></span><div class="orbit"><i></i><i></i><i></i><i></i></div><div class="gem"><img src="/images/crystal.png" width="224" height="224" alt=""></div></div>
+  <h1 data-gloss="404">404</h1>
   <h2>Такой страницы нет</h2>
   <p>Проверь адрес или вернись на главную страницу LOW Launcher.</p>
   <a class="button" href="/">На главную</a>

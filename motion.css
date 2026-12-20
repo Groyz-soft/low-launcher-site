@@ -1,0 +1,156 @@
+/* Each texture contains the sky, valley and foreground in three equal rows.
+   They share one download and still form a complete landscape without JS. */
+.scene {
+  --art:url('images/night-wide.webp');
+  --layout:wide;
+  pointer-events:none;
+}
+@media(max-width:1090px){.scene{--art:url('images/night-tablet.webp');--layout:tablet}}
+@media(max-width:760px){.scene{--art:url('images/night-mid.webp');--layout:mid}}
+@media(max-width:505px){.scene{--art:url('images/night-mobile.webp');--layout:mobile}}
+.layer {position:absolute;inset:-1.6%;background:var(--art) 50% 0 / 100% 300% no-repeat}
+.valley {background-position:50% 50%}
+.woods {background-position:50% 100%}
+.layer canvas {position:absolute;left:0;width:100%;mix-blend-mode:screen}
+.motion-toggle {
+  position:absolute;bottom:2.5%;right:max(5%,(100% - 1240px)/2);
+  width:44px;height:44px;display:grid;place-items:center;
+  border-radius:50%;border:1px solid #e3dcff38;color:#e3ddff;background:#0b0f284d;
+}
+.motion-toggle:hover,.motion-toggle:focus-visible {border-color:#d2c7ffa6;background:#aca5ff22;color:white}
+.motion-toggle svg {stroke-width:2.25}
+.motion-toggle .resume,[data-quiet] .pause {display:none}
+[data-quiet] .resume {display:block;fill:currentColor;stroke-width:1}
+:root {--ease:cubic-bezier(.2,.8,.24,1)}
+:root[data-quiet]{scroll-behavior:auto}
+[data-quiet] *,[data-quiet] *::before,[data-quiet] *::after {animation:none!important;transition:none!important}
+[data-quiet] canvas {display:none}
+@media (prefers-reduced-motion:reduce) {
+  .scene canvas,.motion-toggle {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero.asleep *,.hero.asleep *::before,.hero.asleep *::after {animation-play-state:paused!important}
+  .emblem {transform-style:preserve-3d}
+  .emblem::before {
+    content:"";position:absolute;inset:-60%;border-radius:50%;
+    background:radial-gradient(#9ba1ff66, #6960ff29 35%,transparent 69%);
+    animation:aura 4s ease-in-out infinite;
+  }
+  .comet {position:absolute;inset:6%;border-radius:50%;animation:spin 6.4s linear infinite}
+  .comet::before {
+    content:"";position:absolute;inset:0;border-radius:inherit;
+    background:conic-gradient(transparent 292deg,#97baff50 337deg,#fff);
+    mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  }
+  .comet::after {
+    content:"";position:absolute;left:calc(50% - 2.5px);top:-2px;border-radius:50%;
+    width:5px;height:5px;background:white;box-shadow:0 0 6px 2px #e6deff,0 0 14px 5px #8792ffbf;
+  }
+  .gem {transform:translateZ(14px)}
+  .gem::before,.gem::after {content:"";position:absolute;pointer-events:none}
+  .gem::before {
+    z-index:1;inset:0;clip-path:polygon(50% 13%,82% 45%,50% 87%,18% 45%);
+    background:linear-gradient(116deg,transparent 40%,#fff6 46%,#fffff8ea 49%,#def8ff7a 51%,transparent 56%);
+    background-size:360% 100%;animation:shine 6.4s .35s ease-in-out infinite;
+  }
+  .gem::after {
+    left:20%;top:19%;width:23%;height:28%;background:#fff;
+    clip-path:polygon(50% 0,57% 43%,100% 50%,57% 56%,50% 100%,43% 56%,0 50%,43% 43%);
+    animation:glint 6.4s .35s ease-in-out infinite;
+  }
+  /* Entry is decorative. All download and navigation targets stay live. */
+  .topbar {animation:nav-in .7s var(--ease) both}
+  .scene {animation:establish 1.65s var(--ease) both}
+  .intro .emblem {animation:gem-in 1.12s var(--ease) both}
+  .intro h1 {position:relative;animation:title-in .96s .06s var(--ease) both}
+  .intro h1::after {
+    content:attr(data-gloss);content:attr(data-gloss) / "";
+    position:absolute;inset:0;pointer-events:none;text-shadow:none;color:transparent;
+    background:linear-gradient(112deg,transparent 39%,#d1ceff 45%,white 48%,#c6f7ff 51%,#e0c3ff 55%,transparent 60%) 100% 0 / 290% 100%;
+    background-clip:text;-webkit-background-clip:text;
+    animation:shine 12.8s .51s ease-in-out infinite;
+  }
+  .intro p {animation:lift-in .76s .16s var(--ease) both}
+  .intro .button {animation:arrive .65s .24s var(--ease) backwards}
+  .intro .spec,.intro .back {animation:lift-in .8s .34s var(--ease) backwards}
+  .scroll svg {animation:drift 3.2s ease-in-out infinite}
+  .button {position:relative;isolation:isolate;overflow:hidden}
+  .button::before {
+    content:"";pointer-events:none;position:absolute;z-index:-1;inset:0;
+    background:linear-gradient(112deg,transparent 25%,#fff4 38%,#fffb 49%,#fff4 60%,transparent 74%);
+    transform:translateX(-105%);transition:transform 0s;
+  }
+  .button:is(:hover,:focus-visible)::before {transform:translateX(105%);transition:transform .68s var(--ease)}
+  .button:is(:hover,:focus-visible) svg:last-child {animation:download .55s var(--ease)}
+  .button:active {scale:.98}
+  .wordmark img,.text-link svg,.github .arrow,.screen svg,.mode svg,.address svg {transition:transform .38s var(--ease)}
+  .wordmark:hover img {transform:rotate(-9deg) scale(1.11)}
+  .text-link:hover svg,.github:hover .arrow {transform:translate(2px,-2px)}
+  .address button:hover svg,.mode:hover svg {transform:scale(1.12)}
+  .mode.active svg {animation:bloom .5s var(--ease)}
+  .topbar nav a {position:relative}
+  .topbar nav a::after {
+    content:"";position:absolute;bottom:-6px;left:0;right:0;height:2px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#c7bbff,transparent);
+    transform:scaleX(0);transition:transform .32s var(--ease);
+  }
+  .topbar nav a:is(:hover,:focus-visible)::after {transform:scaleX(1)}
+  .screen {transition:box-shadow .45s}
+  .screen:hover {box-shadow:0 0 0 1px #b8b2ffb5,0 25px 65px #030517a8,0 0 65px #7969dc45}
+  .screen:hover svg {transform:scale(1.08)}
+  .screens {position:relative;isolation:isolate}
+  .leaving {position:absolute;inset:0;z-index:1;width:100%;height:auto;border-radius:15px;pointer-events:none}
+  .extras article:hover img {animation:hop .65s var(--ease)}
+  .extras article:nth-child(3):hover img {animation:mine .65s var(--ease);transform-origin:20% 85%}
+  .faq summary::after {transition:transform .36s var(--ease)}
+  .faq details[open] summary::after {transform:rotate(135deg);content:'+'}
+  .faq details[open] p {animation:answer .38s var(--ease)}
+  @supports (interpolate-size:allow-keywords) {
+    .faq {interpolate-size:allow-keywords}
+    .faq details::details-content {
+      overflow:clip;block-size:0;
+      transition:block-size .38s var(--ease),content-visibility .38s allow-discrete;
+    }
+    .faq details[open]::details-content {block-size:auto}
+  }
+  #zoom[open] {animation:focus-in .36s var(--ease);transform-origin:var(--zoom-point,center)}
+  #zoom[open]::backdrop {animation:haze .28s ease both}
+  @supports (transition-behavior: allow-discrete) {
+    #zoom:not([open]) {
+      opacity:0;
+      transform:scale(.97);
+      transition:opacity .15s,transform .15s,display .15s allow-discrete,overlay .15s allow-discrete;
+    }
+    #zoom:not([open])::backdrop {
+      opacity:0;
+      transition:opacity .15s,display .15s allow-discrete,overlay .15s allow-discrete;
+    }
+  }
+  #copied:not(:empty) {animation:answer .3s var(--ease)}
+  @media(max-width:760px){
+    .topbar.ready.open nav {animation:menu-in .3s var(--ease);transform-origin:top right}
+    .topbar.ready nav a::after {display:none}
+    .leaving {border-radius:9px}
+  }
+  @media(hover:hover) and (pointer:fine) {
+    .layer {will-change:transform}
+  }
+}
+@keyframes aura {0%,100%{opacity:.55;transform:scale(.88)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes shine {0%{background-position:100% 0}19%,100%{background-position:0 0}}
+@keyframes glint {0%,18%,100%{scale:0;rotate:0deg;opacity:0}9%{scale:1;rotate:86deg;opacity:1}}
+@keyframes establish {from{scale:1.04;opacity:.67}to{scale:1;opacity:1}}
+@keyframes nav-in {from{translate:0 -10px;opacity:.4}to{translate:none;opacity:1}}
+@keyframes gem-in {from{scale:.68;rotate:-12deg;opacity:.28}55%{scale:1.06;rotate:2deg}to{scale:1;rotate:0deg;opacity:1}}
+@keyframes title-in {from{opacity:.1;translate:0 14px;scale:1.05}to{opacity:1;translate:none;scale:1}}
+@keyframes lift-in {from{opacity:0;translate:0 12px}to{opacity:1;translate:none}}
+@keyframes arrive {from{opacity:.12;scale:.96}to{opacity:1;scale:1}}
+@keyframes drift {0%,60%,100%{transform:none;opacity:.75}78%{transform:translateY(4px);opacity:1}}
+@keyframes download {40%{transform:translateY(3px)}65%{transform:translateY(-2px)}}
+@keyframes bloom {0%{scale:.84}45%{scale:1.12}100%{scale:1}}
+@keyframes hop {35%{translate:0 -6px;rotate:-6deg}70%{translate:0 -2px;rotate:4deg}}
+@keyframes mine {35%{rotate:-16deg}65%{rotate:22deg}}
+@keyframes menu-in {from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes answer {from{opacity:0;translate:0 -5px}}
+@keyframes focus-in {from{opacity:.1;transform:scale(.91)}}
+@keyframes haze {from{opacity:0}to{opacity:1}}

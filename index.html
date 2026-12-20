@@ -31,8 +31,11 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="canonical" href="https://www.lowlauncher.ru/">
 <link rel="preload" as="font" type="font/woff" href="fonts/monocraft-bold.woff" crossorigin>
-<link rel="stylesheet" href="main.css">
-<script defer src="main.js"></script>
+<link rel="stylesheet" href="main.css?v=night1">
+<link rel="stylesheet" href="motion.css?v=night1">
+<script>try{if(localStorage.getItem('low-still')==='1')document.documentElement.setAttribute('data-quiet','')}catch{}</script>
+<script defer src="night.js?v=night1"></script>
+<script defer src="main.js?v=night1"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,7 +53,14 @@
 </svg>
 <a class="skip" href="#features">Перейти к возможностям</a>
 <header class="hero">
- <picture class="sky"><source media="(max-width:505px)" srcset="images/vertical.webp"><source media="(max-width:760px)" srcset="images/mid.webp"><source media="(max-width:1090px)" srcset="images/tablet.webp"><img src="images/sky.webp" alt="" width="1680" height="912" fetchpriority="high"></picture>
+ <div class="scene" aria-hidden="true">
+  <div class="layer sky"></div>
+  <div class="layer valley"></div>
+  <div class="layer woods"></div>
+ </div>
+ <button type="button" class="motion-toggle" aria-label="Остановить анимацию" hidden>
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="resume" d="m6 4 9 6-9 6Z"/></svg>
+ </button>
  <div class="topbar wrap">
   <a class="wordmark" href="#top"><img src="favicon.svg" width="31" height="31" alt="">LOW LAUNCHER</a>
   <nav aria-label="Основное меню" id="nav">
@@ -62,8 +72,8 @@
   <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav" hidden><span></span><span></span></button>
  </div>
  <div class="intro">
-  <div class="emblem" aria-hidden="true"><div class="orbit"><i></i><i></i><i></i><i></i></div><img src="images/crystal.png" width="224" height="224" alt=""></div>
-  <h1>LOW LAUNCHER</h1>
+  <div class="emblem" aria-hidden="true"><span class="comet"></span><div class="orbit"><i></i><i></i><i></i><i></i></div><div class="gem"><img src="images/crystal.png" width="224" height="224" alt=""></div></div>
+  <h1 data-gloss="LOW LAUNCHER">LOW LAUNCHER</h1>
   <p>Бесплатный лаунчер для Minecraft. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;играй с&nbsp;друзьями.</p>
   <a class="button" id="dlBtn" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v2.2.0/LOW-Launcher-2.2.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
   <div class="spec"><a href="#download" data-version>v2.2.0</a><span>Windows 10/11 x64</span><span data-size>27 МБ</span></div>

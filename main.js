@@ -31,19 +31,76 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// Only animate a selection after the gallery has been initialised.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const playing = new Set();
+const canMove = () => !still.matches && !document.documentElement.hasAttribute('data-quiet')
+  && typeof Element.prototype.animate === 'function';
+function stopEffects() {
+  if (!canMove()) for (const effect of playing) effect.finish();
+}
+still.addEventListener('change', stopEffects);
+new MutationObserver(stopEffects).observe(document.documentElement, {attributes:true,attributeFilter:['data-quiet']});
+function glide(el, keyframes, ms, delay=0) {
+  const effect = el.animate(keyframes, {
+    duration:ms, delay, fill:'backwards', easing:'cubic-bezier(.2,.82,.22,1)'
+  });
+  playing.add(effect);
+  effect.onfinish = effect.oncancel = () => playing.delete(effect);
+  return effect;
+}
+
 const modes = all('.mode');
 const screens = all('.screen');
 const zoom = one('#zoom');
+const gallery = one('.screens');
+let selected = null;
+let generation = 0;
 function selectMode(current) {
+  if (selected === current) return;
+  const id = ++generation;
+  const previous = selected;
+  const animate = previous && canMove();
+  selected = current;
+  const before = animate ? modes.map(btn => btn.getBoundingClientRect().top) : [];
+  const outgoing = gallery.querySelector('.screen:not([hidden]) img');
+  gallery.querySelector('.leaving')?.remove();
+  one('.modes').style.setProperty('--description', String(modes.indexOf(current)+2));
   for (const mode of modes) {
     const active = mode === current;
     mode.classList.toggle('active', active);
     mode.setAttribute('aria-pressed', String(active));
-    mode.nextElementSibling.hidden = !active;
+    mode.nextElementSibling.setAttribute('aria-hidden',String(!active));
   }
   for (const screen of screens) {
     screen.hidden = screen.dataset.screen !== current.dataset.panel;
   }
+  if (!animate) return;
+
+  // FLIP keeps the buttons under the pointer while the description changes.
+  const after = modes.map(btn => btn.getBoundingClientRect().top);
+  modes.forEach((btn, i) => {
+    btn.getAnimations().filter(a => playing.has(a)).forEach(a => a.cancel());
+    const dy = before[i]-after[i];
+    if (Math.abs(dy) > 1) glide(btn, [{translate:'0 '+dy+'px'},{translate:'0 0'}],350);
+  });
+  glide(current.nextElementSibling,[{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],315,85);
+  const incoming = gallery.querySelector('.screen:not([hidden]) img');
+  const direction = modes.indexOf(previous) < modes.indexOf(current) ? 1 : -1;
+  const overlay = outgoing.cloneNode(false);
+  overlay.alt = '';
+  overlay.className = 'leaving';
+  overlay.setAttribute('aria-hidden','true');
+  gallery.append(overlay);
+  function swap() {
+    if (generation !== id || !canMove()) { overlay.remove(); return; }
+    const exit = glide(overlay, [{opacity:1,transform:'none'},
+      {opacity:0,transform:'translateX('+(-direction*9)+'px) scale(.989)'}],295);
+    exit.finished.then(() => overlay.remove(), () => overlay.remove());
+    glide(incoming,[{transform:'translateX('+(direction*15)+'px) scale(.989)'},{transform:'none'}],460);
+  }
+  if (incoming.complete || !incoming.decode) swap();
+  else incoming.decode().then(swap, () => overlay.remove());
 }
 for (const [i,mode] of modes.entries()) {
   mode.addEventListener('click', () => selectMode(mode));
@@ -67,7 +124,11 @@ for (const screen of screens) {
     const target = zoom.querySelector('img');
     target.src = img.src;
     target.alt = img.alt;
+    const box = screen.getBoundingClientRect();
     zoom.showModal();
+    const modal = zoom.getBoundingClientRect();
+    zoom.style.setProperty('--zoom-point',
+      (box.x+box.width/2-modal.x)+'px '+(box.y+box.height/2-modal.y)+'px');
     zoom.querySelector('.zoompan').scrollTo(0,0);
   });
 }
@@ -174,3 +235,27 @@ async function loadRelease() {
   } catch {} // Keep the tested installer link in the page for offline/limited clients.
 }
 loadRelease();
+
+// Observe content once. Without JS or IntersectionObserver everything stays visible.
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      reveal.unobserve(el);
+      if (el === gallery) {
+        for (const img of gallery.querySelectorAll('img')) img.loading = 'eager';
+      }
+      if (!canMove() || entry.boundingClientRect.top < 0 || el.contains(document.activeElement)) continue;
+      const stagger = el.matches('article,details') ? [...el.parentElement.children].indexOf(el) % 4 : 0;
+      const distance = el === gallery ? 26 : 17;
+      glide(el, [
+        {opacity:.08,translate:'0 '+distance+'px'},
+        {opacity:1,translate:'0 0'}
+      ], el === gallery ? 750 : 540, stagger*58);
+    }
+  }, {rootMargin:'0px 0px -1% 0px'});
+  for (const el of all('.kicker,section>h2,.modes,.screens,.extras article,.release-head,#whatsNew,.contact h2,.contact p,.faq details,.bottom')) {
+    reveal.observe(el);
+  }
+}
