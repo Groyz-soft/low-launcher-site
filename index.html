@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>LOW Launcher — лаунчер Minecraft с модами, сборками и входом через Ely.by</title>
-<meta name="description" content="LOW Launcher для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров." />
+<title>LOW Launcher — лаунчер на Rust для Minecraft с модами и сборками</title>
+<meta name="description" content="LOW Launcher — бесплатный лаунчер на Rust для Minecraft под Windows x64. Создавай сборки, ставь моды с Modrinth и входи через Ely.by с 2FA." />
 <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
 <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LOW Launcher">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="LOW Launcher — лаунчер Minecraft с модами, сборками и входом через Ely.by">
-<meta property="og:description" content="LOW Launcher для Windows x64. Вход по нику или через Ely.by с 2FA, отдельные сборки Minecraft, моды с Modrinth и резервные копии миров.">
+<meta property="og:title" content="LOW Launcher — лаунчер на Rust для Minecraft с модами и сборками">
+<meta property="og:description" content="LOW Launcher — бесплатный лаунчер на Rust для Minecraft под Windows x64. Создавай сборки, ставь моды с Modrinth и входи через Ely.by с 2FA.">
 <meta property="og:url" content="https://www.lowlauncher.ru/">
 <meta property="og:image" content="https://www.lowlauncher.ru/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -74,7 +74,7 @@
  <div class="intro">
   <div class="emblem" aria-hidden="true"><span class="comet"></span><div class="orbit"><i></i><i></i><i></i><i></i></div><div class="gem"><img src="images/crystal.png" width="224" height="224" alt=""></div></div>
   <h1 data-gloss="LOW LAUNCHER">LOW LAUNCHER</h1>
-  <p>Бесплатный лаунчер для Minecraft. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;играй с&nbsp;друзьями.</p>
+  <p>Бесплатный лаунчер <strong>на&nbsp;Rust</strong> для&nbsp;Minecraft. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;играй с&nbsp;друзьями.</p>
   <a class="button" id="dlBtn" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v3.0.0/LOW-Launcher-3.0.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
   <div class="spec"><a href="#download" data-version>v3.0.0</a><span>Windows 10/11 x64</span><span data-size>5 МБ</span></div>
  </div>
@@ -137,6 +137,7 @@
   </div>
   <div class="faq">
    <details><summary>Как запустить Minecraft в первый раз?</summary><p>Скачай установщик для Windows x64 и открой файл .exe. В лаунчере укажи ник или войди через Ely.by. Перейди в «Версии», выбери загрузчик и версию Minecraft, задай имя и нажми «Создать сборку». Вернись на вкладку «Играть».</p></details>
+   <details><summary>Нужно ли устанавливать Rust или Java?</summary><p>Устанавливать Rust не нужно. На нём написано ядро LOW Launcher, которое проверяет файлы игры, устанавливает моды и создаёт копии миров. Для самой игры нужна Java. Лаунчер сам найдёт подходящую версию или скачает её для твоей сборки.</p></details>
    <details><summary>Доступен ли вход через Microsoft?</summary><p>Пока ждём одобрения Mojang. Для серверов с проверкой лицензии нужна купленная Minecraft: Java Edition. По нику и через Ely.by можно играть в одиночном режиме и на серверах, которые поддерживают такой вход.</p></details>
    <details><summary>Как включить скины Ely.by на сервере?</summary><p>Открой «Версии» и включи «Скины Ely.by» рядом с нужной сборкой. Эта экспериментальная настройка доступна для Fabric, Forge и NeoForge и действует только в выбранной сборке.</p></details>
    <details><summary>Как перенести сборку на другой ПК?</summary><p>На вкладке «Версии» нажми «Экспорт» рядом с нужной сборкой. Перенеси полученный ZIP на другой компьютер и выбери «Импортировать сборку из .zip» на той же вкладке.</p></details>
