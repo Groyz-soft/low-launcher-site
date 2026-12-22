@@ -200,7 +200,7 @@ const repo = 'Groyz-soft/low-launcher';
 const fallback = one('#wnVer').textContent;
 const key = 'low_release_' + fallback;
 function applyRelease(rel) {
-  if (!rel || rel.draft || rel.prerelease || !/^v2\.\d+\.\d+$/.test(rel.tag_name)) return false;
+  if (!rel || rel.draft || rel.prerelease || !/^v[23]\.\d+\.\d+$/.test(rel.tag_name)) return false;
   const v = rel.tag_name.slice(1);
   if (v.localeCompare(fallback.slice(1),'en',{numeric:true}) < 0) return false;
   const name = 'LOW-Launcher-' + v + '-x64-setup.exe';
