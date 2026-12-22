@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="motion.css?v=night1">
 <script>try{if(localStorage.getItem('low-still')==='1')document.documentElement.setAttribute('data-quiet','')}catch{}</script>
 <script defer src="night.js?v=night1"></script>
-<script defer src="main.js?v=night1"></script>
+<script defer src="main.js?v=3.0.0"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -75,8 +75,8 @@
   <div class="emblem" aria-hidden="true"><span class="comet"></span><div class="orbit"><i></i><i></i><i></i><i></i></div><div class="gem"><img src="images/crystal.png" width="224" height="224" alt=""></div></div>
   <h1 data-gloss="LOW LAUNCHER">LOW LAUNCHER</h1>
   <p>Бесплатный лаунчер для Minecraft. Создавай сборки, ставь моды с&nbsp;Modrinth и&nbsp;играй с&nbsp;друзьями.</p>
-  <a class="button" id="dlBtn" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v2.3.0/LOW-Launcher-2.3.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
-  <div class="spec"><a href="#download" data-version>v2.3.0</a><span>Windows 10/11 x64</span><span data-size>27 МБ</span></div>
+  <a class="button" id="dlBtn" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v3.0.0/LOW-Launcher-3.0.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
+  <div class="spec"><a href="#download" data-version>v3.0.0</a><span>Windows 10/11 x64</span><span data-size>5 МБ</span></div>
  </div>
  <a href="#features" class="scroll" aria-label="Посмотреть интерфейс"><svg viewBox="0 0 28 20"><path d="M3 3h4v3h4v3h6V6h4V3h4M7 12h4v3h6v-3h4"/></svg></a>
 </header>
@@ -112,15 +112,15 @@
  <section id="download" class="wrap release" aria-labelledby="releaseTitle">
   <div class="kicker"><b></b>Обновления</div>
   <div class="release-head">
-   <div><h2 id="releaseTitle">Что нового <span id="wnVer" data-version>v2.3.0</span></h2>
-   <p id="dlVersion">Windows 10/11 x64 · 27 МБ</p></div>
-   <a class="button" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v2.3.0/LOW-Launcher-2.3.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
+   <div><h2 id="releaseTitle">Что нового <span id="wnVer" data-version>v3.0.0</span></h2>
+   <p id="dlVersion">Windows 10/11 x64 · 5 МБ</p></div>
+   <a class="button" data-installer href="https://github.com/Groyz-soft/low-launcher/releases/download/v3.0.0/LOW-Launcher-3.0.0-x64-setup.exe"><svg><use href="#windows"/></svg>Скачать для Windows<svg><use href="#get"/></svg></a>
   </div>
   <div id="whatsNew">
    <div id="wnBody"><ul>
-    <li>Главное окно показывает настройки и сборки, пока запускается фоновая служба. Работу с профилями перенесли на Rust.</li>
-    <li>При повторном поиске обновлений лаунчер использует сохранённые контрольные суммы модов, шейдеров и ресурспаков.</li>
-    <li>При установке Minecraft лаунчер обрабатывает список ресурсов целиком и пропускает повторы.</li>
+    <li>Теперь лаунчер работает без отдельного процесса Node.js. Установщик стал на 83% меньше.</li>
+    <li>Вход в аккаунт, установку загрузчиков, модпаки и резервное копирование перенесли на Rust.</li>
+    <li>Переходите с 2.3.0 сразу на 3.0.0. Сборки, настройки и зашифрованные сеансы сохранятся.</li>
    </ul></div>
    <a class="text-link" href="https://github.com/Groyz-soft/low-launcher/releases">Все выпуски на GitHub <svg><use href="#up"/></svg></a>
   </div>
